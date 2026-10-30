@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Verb Royale - Tactical Tenses Shooter</title>
+    <style>
+        * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+        html, body {
+            margin: 0; padding: 0;
+            background: #000;
+            font-family: 'Segoe UI', Impact, sans-serif;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+        }
+
+        /* Ventana Principal Responsiva */
+        #game-stage {
+            width: 100vw;
+            max-width: 400px;
+            height: 85vh;
+            max-height: 650px;
+            background: #000;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ff9900;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-top: 8px;
+            box-shadow: 0 0 20px rgba(255, 153, 0, 0.3);
+        }
+
+        /* Cabecera Superior */
+        #top-header {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2px 6px 0 6px;
+            z-index: 300;
+            pointer-events: none;
+            background: rgba(8, 12, 16, 0.95);
+            border-bottom: 1.5px solid rgba(255, 153, 0, 0.5);
+            flex-shrink: 0;
+        }
+
+        .hud-top {
+            display: flex; gap: 4px; justify-content: space-between; width: 100%;
+            background: rgba(10, 15, 20, 0.95);
+            padding: 2px 4px;
+            border-radius: 4px;
+            border: 1px solid #ff9900;
+        }
+        .stat { font-size: 8.5px; font-weight: bold; letter-spacing: 0.3px; }
+        .stat span { color: #ff9900; }
+        .stat-err span { color: #ff3333; }
+
+        /* Oración en Inglés */
+        #mission-box {
+            margin: 2px 0;
+            background: rgba(0, 0, 0, 0.9);
+            border: 1.5px solid #00ccff;
+            padding: 2px 5px;
+            text-align: center;
+            border-radius: 4px;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0,204,255,0.25);
+            pointer-events: auto;
+        }
+        #tense-info { color: #00ccff; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
+        #sentence { font-size: 10.5px; margin-top: 1px; color: #fff; text-shadow: 1px 1px 2px #000; font-weight: bold; line-height: 1.1; }
+
+        /* Campo de Juego */
+        #play-field {
+            position: relative;
+            width: 100%;
+            flex-grow: 1;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            transition: background 0.5s ease;
+            background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
+            background-size: 22px 22px;
+        }
+
+        /* Banner Nombre del Escenario */
+        #stage-banner {
+            position: absolute;
+            top: 4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.8);
+            border: 1px solid #ff9900;
+            color: #ff9900;
+            padding: 1px 6px;
+            border-radius: 8px;
+            font-size: 8px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            z-index: 150;
+            pointer-events: none;
+            text-transform: uppercase;
+        }
+
+        /* Float Heal Text Effect */
+        .heal-popup {
+            position: absolute;
+            color: #00ff66;
+            font-size: 14px;
+            font-weight: bold;
+            text-shadow: 0 0 6px #000;
+            z-index: 280;
+            pointer-events: none;
+            animation: floatUp 0.8s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-25px); }
+        }
+
+        /* Obstáculos Estáticos */
+        .obstacle {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            z-index: 110;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.8));
+        }
+
+        /* Enemigos Emojis */
+        .enemy-target {
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            z-index: 180;
+            pointer-events: none;
+            width: 76px;
+            height: auto;
+            min-height: 58px;
+            overflow: visible;
+        }
+
+        .answer-badge {
+            position: relative;
+            display: block;
+            background: linear-gradient(180deg,#fff3a6,#ffad22);
+            color: #17100a;
+            font-weight: 900;
+            font-size: 10px;
+            line-height: 1.15;
+            padding: 3px 6px;
+            border-radius: 5px;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 0 #713b0b, 0 3px 8px rgba(0,0,0,.95);
+            white-space: nowrap;
+            margin-bottom: 3px;
+            max-width: 100px;
+            min-height: 15px;
+            overflow: visible;
+            text-overflow: clip;
+            text-align: center;
+            z-index: 3;
+            text-shadow: 0 1px rgba(255,255,255,.35);
+        }
+        .enemy-target .emoji-avatar { flex: 0 0 34px; }
+        #top-header { z-index: 300; }
+        #play-field { overflow: visible; }
+
+        .emoji-avatar { width:34px; height:34px; display:block; filter:drop-shadow(0 3px 4px rgba(0,0,0,.95)); }
+        .enemy-art { width:34px; height:34px; display:block; }
+        .obstacle svg { width:30px; height:30px; filter:drop-shadow(0 3px 3px #000); }
+        #player { background:linear-gradient(145deg,#ffcf79,#e77b16); border:2px solid #fff; border-radius:9px 9px 7px 7px; width:27px; height:29px; font-size:0; box-shadow:0 0 10px #ff9900,inset 0 -5px 0 rgba(0,0,0,.25); }
+        #player::before { content:""; position:absolute; width:12px; height:12px; top:-9px; border-radius:50%; background:linear-gradient(#ffe0b0,#b86b35); border:2px solid #252525; box-shadow:0 -4px 0 -1px #303b46; }
+        #player::after { content:""; position:absolute; width:5px; height:15px; right:-6px; top:2px; border-radius:3px; background:#303b46; border:1px solid #aab7c2; transform:rotate(-25deg); }
+        .obstacle { width:32px; height:32px; }
+
+        /* Jugador Humano */
+        #player {
+            position: absolute;
+            width: 26px; height: 26px;
+            background: #ff9900;
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 13px;
+            z-index: 250;
+            pointer-events: none;
+            box-shadow: 0 0 8px #ff9900, inset 0 0 3px #000;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* Puntero Direccional */
+        #aim-arrow {
+            position: absolute;
+            width: 5px; height: 5px;
+            background: #00ffff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px #00ffff;
+            z-index: 260;
+            pointer-events: none;
+        }
+
+        /* Proyectiles / Balas del Jugador */
+        .bullet {
+            position: absolute;
+            width: 5px; height: 5px;
+            background: #ffff00;
+            border: 1px solid #ff3300;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ffff00;
+            z-index: 220;
+            pointer-events: none;
+        }
+
+        /* Balas Teledirigidas Enemigas */
+        .enemy-bullet {
+            position: absolute;
+            width: 8px; height: 8px;
+            background: radial-gradient(circle, #ffffff 0%, #ff0055 60%, #990000 100%);
+            border: 1px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ff0055;
+            z-index: 230;
+            pointer-events: none;
+        }
+
+        /* Barra Inferior Adaptada */
+        #bottom-bar {
+            width: 100%;
+            background: rgba(8, 12, 16, 0.98);
+            border-top: 2px solid #ff9900;
+            display: flex;
+            flex-direction: column;
+            padding: 2px 10px 6px 10px;
+            z-index: 300;
+            flex-shrink: 0;
+            height: 135px;
+        }
+
+        #operator-header {
+            display: flex; align-items: center; justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+            padding-bottom: 2px; margin-bottom: 2px;
+        }
+        .operator-title {
+            display: flex; align-items: center; gap: 3px;
+        }
+        .portrait-avatar { font-size: 10px; background: #2a3528; padding: 1px 2px; border-radius: 3px; border: 1px solid #ff9900; }
+        .portrait-info { font-size: 8px; }
+        .portrait-info strong { color: #ff9900; font-size: 8.5px; margin-right: 2px; }
+
+        /* Barra de Vida */
+        #health-container {
+            display: flex; align-items: center; gap: 3px;
+        }
+        .health-bar-bg {
+            width: 65px; height: 7px;
+            background: #222;
+            border: 1px solid #555;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        #health-bar-fill {
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, #ff3333, #00ff66);
+            transition: width 0.15s ease-out;
+        }
+        .health-text { font-size: 8px; font-weight: bold; color: #00ff66; }
+
+        #controls-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-grow: 1;
+            padding-top: 2px;
+        }
+
+        /* BOTONES WASD EL DOBLE DE GRANDES (52px de ancho y alto) */
+        #wasd-hud {
+            display: flex; flex-direction: column; align-items: center; gap: 3px;
+        }
+        .key-row { display: flex; gap: 3px; }
+        .key-cap {
+            width: 52px; height: 52px;
+            background: #1a222a;
+            border: 2px solid #00ccff;
+            border-radius: 6px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 18px; font-weight: bold; color: #fff;
+            transition: background 0.1s;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0,204,255,0.2);
+        }
+        .key-cap.active {
+            background: #00ccff;
+            color: #000;
+            box-shadow: 0 0 12px #00ccff;
+        }
+
+        /* Botón FIRE */
+        #shoot-btn {
+            width: 62px; height: 62px;
+            background: radial-gradient(circle, #ff3333 0%, #990000 100%);
+            border: 2.5px solid #fff;
+            border-radius: 50%;
+            color: #fff;
+            font-weight: bold;
+            font-size: 11px;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(255, 51, 51, 0.7);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            transition: transform 0.05s;
+        }
+        #shoot-btn:active, #shoot-btn.active {
+            transform: scale(0.92);
+            background: #ff6666;
+            box-shadow: 0 0 15px #ff0000;
+        }
+
+        /* OVERLAYS / PANTALLAS */
+        .overlay-screen {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(5, 8, 12, 0.97);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .btn-action {
+            margin-top: 10px;
+            padding: 10px 22px;
+            font-size: 13px;
+            background: #ff9900;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 6px;
+            color: #000;
+            box-shadow: 0 0 10px rgba(255, 153, 0, 0.6);
+            width: 80%;
+            max-width: 250px;
+        }
+        .btn-action:hover { background: #fff; }
+
+        /* Estilos Selector de Dificultad */
+        .mode-selector {
+            display: flex;
+            gap: 10px;
+            margin: 10px 0;
+            width: 100%;
+            justify-content: center;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 10px 5px;
+            border: 2px solid #555;
+            background: #111a22;
+            color: #aaa;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: all 0.2s;
+        }
+        .mode-btn.selected-easy {
+            border-color: #00ff66;
+            background: rgba(0, 255, 102, 0.2);
+            color: #00ff66;
+            box-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
+        }
+        .mode-btn.selected-hard {
+            border-color: #ff3333;
+            background: rgba(255, 51, 51, 0.2);
+            color: #ff3333;
+            box-shadow: 0 0 8px rgba(255, 51, 51, 0.4);
+        }
+
+        /* Estilos de la Pantalla de Instrucciones */
+        .instruction-card {
+            background: rgba(20, 28, 36, 0.9);
+            border: 1px solid #00ccff;
+            border-radius: 8px;
+            padding: 8px 12px;
+            text-align: left;
+            font-size: 10.5px;
+            line-height: 1.35;
+            margin: 6px 0;
+            color: #d1f0ff;
+        }
+        .instruction-card ul { margin: 3px 0; padding-left: 16px; }
+
+        /* Estilos Pantalla Derrota */
+        .killer-portrait {
+            font-size: 50px;
+            margin: 6px 0;
+            filter: drop-shadow(0 0 12px #ff0055);
+            animation: pulse 1.2s infinite alternate;
+        }
+        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
+
+        .taunt-box {
+            font-style: italic;
+            color: #ff6688;
+            font-size: 12px;
+            background: rgba(255, 0, 85, 0.15);
+            border: 1px dashed #ff0055;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin: 4px 0;
+        }
+
+        /* Estilos Pantalla Victoria con Modo Destacado */
+        .player-hero-portrait {
+            font-size: 55px;
+            margin: 6px 0;
+            filter: drop-shadow(0 0 15px #00ff66);
+        }
+        
+        .mode-badge-victory {
+            display: inline-block;
+            background: rgba(0, 204, 255, 0.2);
+            border: 1.5px solid #00ccff;
+            color: #00ffff;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 6px 0;
+            letter-spacing: 0.5px;
+        }
+
+        .classroom-notice {
+            background: rgba(0, 204, 255, 0.15);
+            border: 1.5px solid #00ccff;
+            color: #00ffff;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        /* Polished mission screens */
+        .overlay-screen {
+            background:
+              radial-gradient(ellipse at 50% 0%, rgba(0,204,255,.22), transparent 48%),
+              radial-gradient(ellipse at 100% 100%, rgba(255,153,0,.18), transparent 45%),
+              linear-gradient(145deg, rgba(8,18,32,.98), rgba(12,31,48,.98) 55%, rgba(28,18,30,.98));
+            border: 2px solid rgba(105,220,255,.8);
+            box-shadow: inset 0 0 35px rgba(0,204,255,.12), 0 0 28px rgba(0,0,0,.75);
+            overflow: hidden;
+        }
+        .overlay-screen::before {
+            content: "";
+            position: absolute;
+            inset: 7px;
+            border: 1px solid rgba(255,255,255,.13);
+            border-radius: 12px;
+            pointer-events: none;
+        }
+        #start-screen h1, #victory-screen h1, #death-screen h2 {
+            text-shadow: 0 0 12px currentColor, 0 3px 0 rgba(0,0,0,.65);
+        }
+        #start-screen .instruction-card {
+            background: linear-gradient(135deg,rgba(14,43,61,.96),rgba(15,25,39,.96));
+            border: 1px solid #38d9ff;
+            box-shadow: inset 0 0 18px rgba(0,204,255,.09), 0 5px 14px rgba(0,0,0,.3);
+        }
+        .killer-portrait, .player-hero-portrait {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 76px;
+            height: 76px;
+            border-radius: 22px;
+            background: radial-gradient(circle at 35% 25%,rgba(255,255,255,.25),transparent 35%),linear-gradient(145deg,#243f58,#101827);
+            border: 2px solid rgba(255,255,255,.45);
+            box-shadow: 0 0 22px rgba(0,204,255,.24), inset 0 -8px 18px rgba(0,0,0,.35);
+        }
+        .killer-portrait { border-color: #ff5577; box-shadow: 0 0 22px rgba(255,0,85,.35); }
+        .player-hero-portrait { border-color: #4dff9b; box-shadow: 0 0 22px rgba(0,255,102,.3); }
+        .taunt-box, .classroom-notice {
+            box-shadow: 0 4px 14px rgba(0,0,0,.25);
+        }
+        .btn-action {
+            box-shadow: 0 4px 0 #8a4a05, 0 7px 16px rgba(0,0,0,.45), 0 0 16px rgba(255,153,0,.22);
+            transition: transform .12s ease, filter .12s ease;
+        }
+        .btn-action:active { transform: translateY(2px); filter: brightness(1.12); }
+        /* Illustrated operator sprite override */
+        #player { background:linear-gradient(145deg,#ffcf79,#e77b16); border:2px solid #fff; border-radius:9px 9px 7px 7px; width:27px; height:29px; font-size:0; box-shadow:0 0 10px #ff9900,inset 0 -5px 0 rgba(0,0,0,.25); }
+        #player::before { content:""; position:absolute; width:12px; height:12px; top:-9px; border-radius:50%; background:linear-gradient(#ffe0b0,#b86b35); border:2px solid #252525; box-shadow:0 -4px 0 -1px #303b46; }
+        #player::after { content:""; position:absolute; width:5px; height:15px; right:-6px; top:2px; border-radius:3px; background:#303b46; border:1px solid #aab7c2; transform:rotate(-25deg); }
+    </style>
+</head>
+<body>
+
+<div id="game-stage">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="overlay-screen">
+        <h1 style="font-size: 20px; color: #ff9900; margin: 0 0 4px 0;">🎮 VERB ROYALE</h1>
+        <p style="font-size: 11px; color: #00ccff; margin: 0;">TACTICAL VERB TENSE TRAINING</p>
+        
+        <p style="font-size: 10px; color: #fff; margin: 8px 0 2px 0; font-weight: bold;">SELECT DIFFICULTY:</p>
+        <div class="mode-selector">
+            <button class="mode-btn selected-easy" id="btn-mode-easy">
+                🌱 EASY MODE<br><span style="font-size:8.5px; font-weight:normal;">Slower enemies and simpler sentences</span>
+            </button>
+            <button class="mode-btn" id="btn-mode-hard">
+                🔥 HARD MODE<br><span style="font-size:8.5px; font-weight:normal;">Faster enemies and HP recovery on correct hits</span>
+            </button>
+        </div>
+
+        <div class="instruction-card">
+            <strong>📋 MISSION BRIEFING:</strong>
+            <ul>
+                <li><strong>Movement:</strong> Use the <strong>WASD</strong> buttons to move and aim.</li>
+                <li><strong>Shoot:</strong> Press <strong>FIRE</strong> to shoot in your current direction.</li>
+                <li><strong>Objective:</strong> Eliminate the enemy carrying the <strong>correct answer</strong>.</li>
+                <li><strong>Health:</strong> In Hard Mode, hitting the correct target restores <strong>+35 HP</strong>!</li>
+            </ul>
+        </div>
+
+        <button class="btn-action" id="start-game-btn">START GAME 🚀</button>
+    </div>
+
+    <!-- PANTALLA 2: GAME OVER -->
+    <div id="death-screen" class="overlay-screen" style="display: none;">
+        <h2 style="font-size: 16px; color: #ff3333; margin: 0; letter-spacing: 1px;">MISSION FAILED - K.I.A.</h2>
+        <p style="font-size: 12px; margin: 4px 0 0 0;" id="killed-by-text">You were killed by <strong>T-Rex</strong>!</p>
+
+        <div class="killer-portrait" id="killer-emoji">🦖</div>
+        <p style="font-size: 10px; color: #aaa; margin: 0;">ENEMY TAUNT:</p>
+        <div class="taunt-box" id="killer-taunt">"Too slow, soldier! Learn your tenses next time!"</div>
+
+        <button class="btn-action" id="restart-death-btn">PLAY AGAIN 🔄</button>
+    </div>
+
+    <!-- PANTALLA 3: FELICITACIONES CON MODO ELEGIDO DESTACADO -->
+    <div id="victory-screen" class="overlay-screen" style="display: none;">
+        <h1 style="font-size: 20px; color: #ff9900; margin: 0;">MISSION ACCOMPLISHED! 🎉</h1>
+        <p style="font-size: 11px; color: #00ff66; margin: 2px 0;">You have successfully completed the grammar mission!</p>
+
+        <div class="player-hero-portrait">🧍‍♂️🏆</div>
+
+        <div class="mode-badge-victory" id="final-mode-badge">🎮 MODE: 🌱 EASY</div>
+
+        <p style="font-size: 11.5px; margin: 2px 0;">⏱️ Total Time: <strong id="final-time" style="color:#ff9900">00:00</strong></p>
+        <p style="font-size: 11.5px; margin: 2px 0;">💥 Errors: <strong id="final-errors" style="color:#ff3333">0</strong></p>
+
+        <div class="classroom-notice">
+            📸 <strong>IMPORTANT:</strong><br>
+            Remember to upload a screenshot of this screen to your classroom.
+        </div>
+
+        <button class="btn-action" id="restart-victory-btn">PLAY AGAIN 🔄</button>
+    </div>
+
+    <!-- Cabecera Superior -->
+    <div id="top-header">
+        <div class="hud-top">
+            <div class="stat">⏱️ TIME: <span id="timer">00:00</span></div>
+            <div class="stat stat-err">💥 ERRORS: <span id="errors">0</span></div>
+            <div class="stat">🎯 PROGRESS: <span id="progress">1/12</span></div>
+        </div>
+
+        <div id="mission-box">
+            <div id="tense-info">INITIALIZING...</div>
+            <div id="sentence">LOADING MISSION...</div>
+        </div>
+    </div>
+
+    <!-- Campo de Juego -->
+    <div id="play-field">
+        <div id="stage-banner">STAGE: SKY FORTRESS</div>
+        <!-- Jugador Humano -->
+        <div id="player">🧍‍♂️</div>
+        <div id="aim-arrow"></div>
+    </div>
+
+    <!-- Barra Inferior de Controles + Barra de Vida -->
+    <div id="bottom-bar">
+        <div id="operator-header">
+            <div class="operator-title">
+                <span class="portrait-avatar">🎖️</span>
+                <div class="portrait-info">
+                    <strong>ELITE OPERATOR</strong> Grammar Sergeant
+                </div>
+            </div>
+
+            <!-- Health Bar HUD -->
+            <div id="health-container">
+                <span style="font-size: 8px;">❤️ HP:</span>
+                <div class="health-bar-bg">
+                    <div id="health-bar-fill"></div>
+                </div>
+                <span class="health-text" id="health-val">100 HP</span>
+            </div>
+        </div>
+
+        <div id="controls-row">
+            <div id="wasd-hud">
+                <div class="key-row">
+                    <div class="key-cap" id="key-w">W</div>
+                </div>
+                <div class="key-row">
+                    <div class="key-cap" id="key-a">A</div>
+                    <div class="key-cap" id="key-s">S</div>
+                    <div class="key-cap" id="key-d">D</div>
+                </div>
+            </div>
+
+            <button id="shoot-btn">
+                🔫<br>FIRE
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const enemyData = [
+        { emoji: "🦖", name: "T-Rex", taunts: ["Roar! Your grammar is extinct!", "I ate your tense for breakfast!"] },
+        { emoji: "🤡", name: "Evil Clown", taunts: ["Is your grammar a joke?", "Honk honk! Better study more!"] },
+        { emoji: "🥷", name: "Ninja", taunts: ["You didn't see that bullet coming!", "Silent but lethal grammar!"] },
+        { emoji: "🐻", name: "Grizzly Bear", taunts: ["Grizzly defeat! Try again, soldier!", "Claws and flawless grammar!"] },
+        { emoji: "👽", name: "Alien", taunts: ["Your English skills are out of this world... badly!", "Take me to your English teacher!"] },
+        { emoji: "🤖", name: "Cyborg", taunts: ["Grammar error detected in target!", "My targeting CPU is superior!"] },
+        { emoji: "👹", name: "Ogre", taunts: ["Ogre smash incorrect answers!", "No entry to the next tense!"] },
+        { emoji: "💀", name: "Skeleton", taunts: ["You're bone dry on correct answers!", "Rattling your bones with bad tenses!"] },
+        { emoji: "👾", name: "Space Invader", taunts: ["Game over, human!", "Invaded and defeated!"] },
+        { emoji: "👺", name: "Goblin", taunts: ["Hehehe! Outplayed by a goblin!", "Snack time for goblins!"] }
+    ];
+
+    const stageEnvironments = [
+        { name: "SKY FORTRESS", bg: "radial-gradient(circle, #203a43 0%, #0f2027 100%)", obstacleEmoji: "☁️" },
+        { name: "ROCKY CANYON", bg: "radial-gradient(circle, #3a1c0d 0%, #1a0b04 100%)", obstacleEmoji: "🪨" },
+        { name: "CYBER MATRIX", bg: "radial-gradient(circle, #052e16 0%, #021208 100%)", obstacleEmoji: "⬛" },
+        { name: "ICE CAVERN", bg: "radial-gradient(circle, #1e3c72 0%, #2a5298 100%)", obstacleEmoji: "🧊" },
+        { name: "VOLCANIC ZONE", bg: "radial-gradient(circle, #4a0e17 0%, #1a0407 100%)", obstacleEmoji: "🌋" },
+        { name: "DESERT OUTPOST", bg: "radial-gradient(circle, #4b3621 0%, #1c130b 100%)", obstacleEmoji: "🌵" }
+    ];
+
+    // BANCO DE PREGUNTAS MODO FÁCIL
+    const questionsEasy = [
+        { sentence: "She __________ a good book every night.", options: ["reads", "is reading", "readed", "reading", "will reads"], correct: 0, tense: "Present Simple" },
+        { sentence: "Listen! The baby __________ right now.", options: ["cries", "is crying", "cried", "will cry", "cry"], correct: 1, tense: "Present Continuous" },
+        { sentence: "I __________ my homework yesterday.", options: ["finish", "finishes", "finished", "will finish", "finishing"], correct: 2, tense: "Past Simple" },
+        { sentence: "They __________ soccer tomorrow afternoon.", options: ["play", "played", "will play", "are play", "plays"], correct: 2, tense: "Future Simple" },
+        { sentence: "We __________ already eaten our meal.", options: ["have", "has", "are", "were", "had been"], correct: 0, tense: "Present Perfect" },
+        { sentence: "Tom __________ TV while his mom was cooking.", options: ["watches", "was watching", "will watch", "watch", "has watched"], correct: 1, tense: "Past Continuous" },
+        { sentence: "He __________ to school every single day.", options: ["walks", "is walking", "walked", "will walk", "walking"], correct: 0, tense: "Present Simple" },
+        { sentence: "Look! It __________ outside!", options: ["rains", "is raining", "rained", "will rain", "has rained"], correct: 1, tense: "Present Continuous" },
+        { sentence: "She __________ a new bike last week.", options: ["buys", "is buying", "bought", "will buy", "has bought"], correct: 2, tense: "Past Simple" },
+        { sentence: "I __________ you with your bags later.", options: ["help", "helped", "will help", "am help", "helps"], correct: 2, tense: "Future Simple" },
+        { sentence: "They __________ lived here for five years.", options: ["have", "has", "are", "were", "had"], correct: 0, tense: "Present Perfect" },
+        { sentence: "We __________ sleeping when the phone rang.", options: ["are", "was", "were", "will be", "have been"], correct: 2, tense: "Past Continuous" }
+    ];
+
+    // BANCO DE PREGUNTAS MODO DIFÍCIL
+    const questionsHard = [
+        { sentence: "Every morning, the commander __________ the squad.", options: ["inspects", "is inspecting", "has inspected", "inspected", "will inspect", "inspecting", "was inspecting"], correct: 0, tense: "Present Simple" },
+        { sentence: "Look! The disguised enemy __________ right now!", options: ["runs", "is running", "ran", "has run", "was running", "will run", "had run"], correct: 1, tense: "Present Continuous" },
+        { sentence: "We __________ this perimeter three times today.", options: ["secured", "have secured", "are securing", "had secured", "will secure", "secures", "were securing"], correct: 1, tense: "Present Perfect" },
+        { sentence: "He __________ on duty for two hours straight.", options: ["has been working", "is working", "was working", "worked", "will work", "works", "had worked"], correct: 0, tense: "Present Perfect Continuous" },
+        { sentence: "Yesterday, the sniper __________ the objective.", options: ["spots", "has spotted", "spotted", "was spotting", "is spotting", "will spot", "had spotted"], correct: 2, tense: "Past Simple" },
+        { sentence: "While I was moving, an enemy __________.", options: ["appeared", "was appearing", "has appeared", "had appeared", "appears", "will appear", "is appearing"], correct: 0, tense: "Past Continuous" },
+        { sentence: "By the time backup arrived, they __________ the base.", options: ["left", "have left", "had left", "were leaving", "leaves", "will leave", "are leaving"], correct: 2, tense: "Past Perfect" },
+        { sentence: "They __________ for hours before the conflict started.", options: ["had been waiting", "have been waiting", "were waiting", "waited", "will wait", "waits", "are waiting"], correct: 0, tense: "Past Perfect Continuous" },
+        { sentence: "HQ promises they __________ air support soon.", options: ["send", "will send", "are sending", "have sent", "sent", "sends", "were sending"], correct: 1, tense: "Future Simple (Will)" },
+        { sentence: "At 9 PM, our squad __________ the zone.", options: ["will cross", "will be crossing", "crosses", "has crossed", "crossed", "was crossing", "had crossed"], correct: 1, tense: "Future Continuous" },
+        { sentence: "By tomorrow, we __________ the operation.", options: ["will finish", "will have finished", "finishes", "has finished", "finished", "is finishing", "was finishing"], correct: 1, tense: "Future Perfect" },
+        { sentence: "By 2027, he __________ in service for 10 years.", options: ["will have been serving", "will be serving", "has served", "served", "serves", "had served", "is serving"], correct: 0, tense: "Future Perfect Continuous" }
+    ];
+
+    let selectedDifficulty = 'easy'; // Default
+    let activeQuestions = questionsEasy;
+    let enemySpeedMultiplier = 0.55;
+    let enemyAttackIntervalMs = 1200;
+
+    let currentQ = 0;
+    let errorCount = 0;
+    let timerSec = 0;
+    let playerHealth = 100;
+    let timerInterval = null;
+    let gameLoopInterval = null;
+    let enemyShootInterval = null;
+
+    let fieldWidth = 0;
+    let fieldHeight = 0;
+
+    let playerPos = { x: 0, y: 0 };
+    let lastDirection = { vx: 0, vy: -1 };
+    const playerSpeed = 4.5;
+    const keysPressed = {};
+
+    let enemies = [];
+    let obstacles = [];
+    let bullets = [];
+    let enemyBullets = [];
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicStep = 0;
+
+
+    const enemyArt = [
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 38 10 18 19 9 33 12 40 24 37 40Z" fill="#4d9b54" stroke="#102b20" stroke-width="3"/><path d="m12 17-5-8 11 3M34 13l8-7-1 13" fill="#75c66a" stroke="#102b20" stroke-width="2"/><path d="M16 23h5m9 0h5" stroke="#fff" stroke-width="4"/><path d="m22 32 4 3 4-3" fill="none" stroke="#18251b" stroke-width="2"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M7 18 24 5 41 18 37 39H11Z" fill="#d83d50" stroke="#35121b" stroke-width="3"/><path d="M10 18 4 7l14 7m20 4 6-11-14 7" fill="#f2c34e" stroke="#35121b" stroke-width="2"/><circle cx="18" cy="24" r="3" fill="#fff"/><circle cx="30" cy="24" r="3" fill="#fff"/><path d="M17 33q7 8 14 0" fill="none" stroke="#fff" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M10 17 24 5 38 17 34 41H14Z" fill="#273b56" stroke="#101a2a" stroke-width="3"/><path d="M8 17h32l-7 8H15Z" fill="#38d5db" stroke="#101a2a" stroke-width="2"/><path d="M18 29h12" stroke="#fff" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M7 18 13 8l9 6 7-6 9 8 3 22H7Z" fill="#8c6749" stroke="#33251b" stroke-width="3"/><circle cx="18" cy="24" r="3" fill="#fff"/><circle cx="31" cy="24" r="3" fill="#fff"/><path d="M17 34q7 5 14 0" stroke="#24170f" stroke-width="3" fill="none"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 22 13 9 24 5 36 10 41 23 34 41H14Z" fill="#7bd9bf" stroke="#174c50" stroke-width="3"/><ellipse cx="18" cy="22" rx="5" ry="8" fill="#172c46"/><ellipse cx="31" cy="22" rx="5" ry="8" fill="#172c46"/><path d="M19 34h10" stroke="#174c50" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="32" rx="7" fill="#8796a5" stroke="#26323d" stroke-width="3"/><rect x="13" y="16" width="22" height="12" rx="3" fill="#142b3b"/><circle cx="19" cy="22" r="2" fill="#4df4ff"/><circle cx="29" cy="22" r="2" fill="#4df4ff"/><path d="M17 34h14" stroke="#26323d" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 15 17 5l7 8 8-8 8 12-4 24H12Z" fill="#b45a37" stroke="#4b2118" stroke-width="3"/><path d="m17 24 4 3m10-3-4 3" stroke="#fff" stroke-width="4"/><path d="m19 35 5-4 5 4" fill="none" stroke="#421a13" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M10 11 24 5 38 11 40 37 24 44 8 37Z" fill="#d6d4c9" stroke="#55565b" stroke-width="3"/><circle cx="18" cy="23" r="4" fill="#292d36"/><circle cx="30" cy="23" r="4" fill="#292d36"/><path d="M17 34h14" stroke="#292d36" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M6 16 15 7 24 12 34 6 43 17 38 40H10Z" fill="#7c53c7" stroke="#291c49" stroke-width="3"/><circle cx="17" cy="24" r="4" fill="#a8ff59"/><circle cx="31" cy="24" r="4" fill="#a8ff59"/><path d="M18 34h12" stroke="#291c49" stroke-width="3"/></svg>`,
+      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 15 18 5l6 8 8-8 9 12-5 23H12Z" fill="#4c9c75" stroke="#173b2b" stroke-width="3"/><path d="m15 23 6 3m12-3-6 3" stroke="#fff" stroke-width="3"/><path d="M19 35q5-4 10 0" fill="none" stroke="#173b2b" stroke-width="3"/></svg>`
+    ];
+    function obstacleArt(index) {
+      const shapes = [
+        `<svg viewBox="0 0 40 40"><path d="M2 25q0-8 9-9 2-11 13-8 8 1 9 10 8 2 5 10H5Z" fill="#d7e9ef" stroke="#66818e" stroke-width="2"/></svg>`,
+        `<svg viewBox="0 0 40 40"><path d="m3 34 7-21 8 5 7-13 12 29Z" fill="#9a6842" stroke="#4a2d1b" stroke-width="3"/></svg>`,
+        `<svg viewBox="0 0 40 40"><path d="M5 5h30v30H5z" fill="#123b32" stroke="#20ff9a" stroke-width="3"/><path d="M10 10h20M10 17h20M10 24h20" stroke="#20ff9a" stroke-width="2"/></svg>`,
+        `<svg viewBox="0 0 40 40"><path d="m20 2 15 9-4 23H9L5 11Z" fill="#9eeaff" stroke="#e7ffff" stroke-width="3"/><path d="m20 2-2 32" stroke="#fff" stroke-width="2"/></svg>`,
+        `<svg viewBox="0 0 40 40"><path d="M4 35 8 14 15 19 21 3 27 18 35 12 38 35Z" fill="#f05b2d" stroke="#7b1c16" stroke-width="3"/></svg>`,
+        `<svg viewBox="0 0 40 40"><path d="M20 3 24 15 35 10 30 23 37 31 23 29 17 38 14 26 3 24 13 17Z" fill="#5e9a4c" stroke="#263f27" stroke-width="3"/></svg>`
+      ];
+      return shapes[index % shapes.length];
+    }
+    function playMusicNote() {
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      const notes = [110,164.81,220,164.81,130.81,196,261.63,196];
+      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+      osc.type = 'triangle'; osc.frequency.value = notes[musicStep++ % notes.length];
+      gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035,audioCtx.currentTime+0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.32);
+      osc.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(); osc.stop(audioCtx.currentTime+0.34);
+    }
+    function startMusic() { stopMusic(); musicStep=0; playMusicNote(); musicTimer=setInterval(playMusicNote,360); }
+    function stopMusic() { if(musicTimer) clearInterval(musicTimer); musicTimer=null; }
+
+    function setDifficulty(mode) {
+        selectedDifficulty = mode;
+        const btnEasy = document.getElementById('btn-mode-easy');
+        const btnHard = document.getElementById('btn-mode-hard');
+
+        if (mode === 'easy') {
+            btnEasy.className = 'mode-btn selected-easy';
+            btnHard.className = 'mode-btn';
+            activeQuestions = questionsEasy;
+            enemySpeedMultiplier = 0.55;
+            enemyAttackIntervalMs = 1200;
+        } else {
+            btnEasy.className = 'mode-btn';
+            btnHard.className = 'mode-btn selected-hard';
+            activeQuestions = questionsHard;
+            enemySpeedMultiplier = 1.0;
+            enemyAttackIntervalMs = 850;
+        }
+    }
+
+    function initAudio() {
+        if (!audioCtx) {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playGunshotSound() {
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const bufferSize = audioCtx.sampleRate * 0.08;
+            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = audioCtx.createBufferSource();
+            noise.buffer = buffer;
+            const filter = audioCtx.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1200, audioCtx.currentTime);
+            filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.08);
+
+            const gain = audioCtx.createGain();
+            gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(audioCtx.destination);
+            noise.start();
+        } catch (e) {}
+    }
+
+    function playHitSound() {
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1600, audioCtx.currentTime + 0.08);
+            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.08);
+        } catch(e) {}
+    }
+
+    function playHealSound() {
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.25);
+            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.25);
+        } catch(e) {}
+    }
+
+    function playErrorSound() {
+        initAudio();
+        if (!audioCtx) return;
+        try {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+            osc.frequency.linearRampToValueAtTime(70, audioCtx.currentTime + 0.2);
+            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.2);
+        } catch(e) {}
+    }
+
+    function updateFieldDimensions() {
+        const field = document.getElementById('play-field');
+        fieldWidth = field.clientWidth;
+        fieldHeight = field.clientHeight;
+    }
+
+    function initGame() {
+        initAudio();
+        updateFieldDimensions();
+        currentQ = 0;
+        errorCount = 0;
+        playerHealth = 100;
+        lastDirection = { vx: 0, vy: -1 };
+        updateHealthUI();
+        activeQuestions = [...(selectedDifficulty === 'easy' ? questionsEasy : questionsHard)].sort(() => Math.random() - 0.5);
+        document.getElementById('errors').innerText = '0';
+        
+        document.getElementById('start-screen').style.display = 'none';
+        document.getElementById('death-screen').style.display = 'none';
+        document.getElementById('victory-screen').style.display = 'none';
+
+        playerPos = { x: fieldWidth / 2 - 13, y: fieldHeight - 35 };
+
+        bullets.forEach(b => b.element.remove());
+        bullets = [];
+        enemyBullets.forEach(eb => eb.element.remove());
+        enemyBullets = [];
+
+        startTimer();
+        startMusic();
+        loadQuestion();
+
+        clearInterval(gameLoopInterval);
+        gameLoopInterval = setInterval(gameLoop, 1000 / 60);
+
+        clearInterval(enemyShootInterval);
+        enemyShootInterval = setInterval(enemyAttack, enemyAttackIntervalMs);
+    }
+
+    function updateHealthUI() {
+        const fill = document.getElementById('health-bar-fill');
+        const txt = document.getElementById('health-val');
+        if (fill && txt) {
+            fill.style.width = `${Math.max(0, playerHealth)}%`;
+            txt.innerText = `${Math.max(0, Math.round(playerHealth))} HP`;
+            if (playerHealth < 30) {
+                fill.style.background = 'linear-gradient(90deg, #ff0000, #ff3333)';
+            } else {
+                fill.style.background = 'linear-gradient(90deg, #ff3333, #00ff66)';
+            }
+        }
+    }
+
+    function showHealEffect(amount) {
+        const pop = document.createElement('div');
+        pop.className = 'heal-popup';
+        pop.innerText = `+${amount} HP ❤️`;
+        pop.style.left = `${playerPos.x - 10}px`;
+        pop.style.top = `${playerPos.y - 15}px`;
+        document.getElementById('play-field').appendChild(pop);
+        setTimeout(() => pop.remove(), 800);
+    }
+
+    // Teclado
+    window.addEventListener('keydown', (e) => {
+        initAudio();
+        const key = e.key.toLowerCase();
+        keysPressed[key] = true;
+        updateKeyUI(key, true);
+
+        if (e.code === 'Space') {
+            shootBullet();
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        const key = e.key.toLowerCase();
+        keysPressed[key] = false;
+        updateKeyUI(key, false);
+    });
+
+    function setupTouchControls() {
+        const bindKey = (id, keyName) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            const press = (e) => {
+                if(e) e.preventDefault();
+                initAudio();
+                keysPressed[keyName] = true;
+                updateKeyUI(keyName, true);
+            };
+            const release = (e) => {
+                if(e) e.preventDefault();
+                keysPressed[keyName] = false;
+                updateKeyUI(keyName, false);
+            };
+
+            el.addEventListener('mousedown', press);
+            el.addEventListener('mouseup', release);
+            el.addEventListener('mouseleave', release);
+            el.addEventListener('touchstart', press);
+            el.addEventListener('touchend', release);
+        };
+
+        bindKey('key-w', 'w');
+        bindKey('key-a', 'a');
+        bindKey('key-s', 's');
+        bindKey('key-d', 'd');
+
+        const shootBtn = document.getElementById('shoot-btn');
+        if (shootBtn) {
+            const handleShoot = (e) => {
+                if (e) e.preventDefault();
+                shootBullet();
+            };
+            shootBtn.addEventListener('mousedown', handleShoot);
+            shootBtn.addEventListener('touchstart', handleShoot);
+        }
+
+        document.getElementById('btn-mode-easy').addEventListener('click', () => setDifficulty('easy'));
+        document.getElementById('btn-mode-hard').addEventListener('click', () => setDifficulty('hard'));
+
+        document.getElementById('start-game-btn').addEventListener('click', initGame);
+        document.getElementById('restart-death-btn').addEventListener('click', initGame);
+        document.getElementById('restart-victory-btn').addEventListener('click', () => {
+            document.getElementById('victory-screen').style.display = 'none';
+            document.getElementById('start-screen').style.display = 'flex';
+        });
+    }
+
+    function updateKeyUI(key, isPressed) {
+        let elId = '';
+        if (key === 'w' || key === 'arrowup') elId = 'key-w';
+        if (key === 'a' || key === 'arrowleft') elId = 'key-a';
+        if (key === 's' || key === 'arrowdown') elId = 'key-s';
+        if (key === 'd' || key === 'arrowright') elId = 'key-d';
+
+        if (elId) {
+            const btn = document.getElementById(elId);
+            if (btn) {
+                if (isPressed) btn.classList.add('active');
+                else btn.classList.remove('active');
+            }
+        }
+    }
+
+    function updatePlayerPosition() {
+        const playerWidth = 26;
+        const playerHeight = 26;
+
+        let moveX = 0;
+        let moveY = 0;
+
+        if (keysPressed['w'] || keysPressed['arrowup']) moveY -= 1;
+        if (keysPressed['s'] || keysPressed['arrowdown']) moveY += 1;
+        if (keysPressed['a'] || keysPressed['arrowleft']) moveX -= 1;
+        if (keysPressed['d'] || keysPressed['arrowright']) moveX += 1;
+
+        if (moveX !== 0 || moveY !== 0) {
+            const len = Math.hypot(moveX, moveY);
+            lastDirection = { vx: moveX / len, vy: moveY / len };
+        }
+
+        let nextX = playerPos.x + moveX * playerSpeed;
+        let nextY = playerPos.y + moveY * playerSpeed;
+
+        nextX = Math.max(4, Math.min(fieldWidth - playerWidth - 4, nextX));
+        nextY = Math.max(4, Math.min(fieldHeight - playerHeight - 4, nextY));
+
+        let collidesObs = false;
+        for (let obs of obstacles) {
+            if (nextX + playerWidth > obs.x && nextX < obs.x + obs.width &&
+                nextY + playerHeight > obs.y && nextY < obs.y + obs.height) {
+                collidesObs = true;
+                break;
+            }
+        }
+
+        if (!collidesObs) {
+            playerPos.x = nextX;
+            playerPos.y = nextY;
+        }
+
+        const playerEl = document.getElementById('player');
+        playerEl.style.left = `${playerPos.x}px`;
+        playerEl.style.top = `${playerPos.y}px`;
+
+        const aimEl = document.getElementById('aim-arrow');
+        const arrowDist = 16;
+        aimEl.style.left = `${playerPos.x + 10 + lastDirection.vx * arrowDist}px`;
+        aimEl.style.top = `${playerPos.y + 10 + lastDirection.vy * arrowDist}px`;
+    }
+
+    function startTimer() {
+        clearInterval(timerInterval);
+        timerSec = 0;
+        timerInterval = setInterval(() => {
+            timerSec++;
+            const m = Math.floor(timerSec / 60).toString().padStart(2, '0');
+            const s = (timerSec % 60).toString().padStart(2, '0');
+            document.getElementById('timer').innerText = `${m}:${s}`;
+        }, 1000);
+    }
+
+    function loadQuestion() {
+        if (currentQ >= activeQuestions.length) {
+            finishGame(true);
+            return;
+        }
+
+        const q = activeQuestions[currentQ];
+        document.getElementById('sentence').innerText = q.sentence;
+        document.getElementById('tense-info').innerText = `TARGET TENSE: ${q.tense}`;
+        document.getElementById('progress').innerText = `${currentQ + 1}/${activeQuestions.length}`;
+
+        const stageEnv = stageEnvironments[currentQ % stageEnvironments.length];
+        const playField = document.getElementById('play-field');
+        playField.style.background = stageEnv.bg;
+        document.getElementById('stage-banner').innerText = `STAGE: ${stageEnv.name}`;
+
+        document.querySelectorAll('.enemy-target').forEach(el => el.remove());
+        document.querySelectorAll('.obstacle').forEach(el => el.remove());
+        enemies = [];
+        obstacles = [];
+
+        const numObstacles = 3;
+        for (let i = 0; i < numObstacles; i++) {
+            const obsEl = document.createElement('div');
+            obsEl.className = 'obstacle';
+            obsEl.innerHTML = obstacleArt(currentQ % stageEnvironments.length);
+
+            const obsWidth = 26;
+            const obsHeight = 26;
+
+            const obsObj = {
+                element: obsEl,
+                x: 20 + Math.random() * (fieldWidth - 70),
+                y: 50 + Math.random() * (fieldHeight - 120),
+                width: obsWidth,
+                height: obsHeight
+            };
+
+            obsEl.style.left = `${obsObj.x}px`;
+            obsEl.style.top = `${obsObj.y}px`;
+            playField.appendChild(obsEl);
+            obstacles.push(obsObj);
+        }
+
+        q.options.forEach((optText, index) => {
+            const eInfo = enemyData[index % enemyData.length];
+            const enemyEl = document.createElement('div');
+            enemyEl.className = 'enemy-target';
+
+            enemyEl.innerHTML = `
+                <div class="answer-badge">${optText}</div>
+                <div class="emoji-avatar">${enemyArt[index % enemyArt.length]}</div>
+            `;
+
+            const speedX = (Math.random() > 0.5 ? 1 : -1) * (1.1 + Math.random() * 1.3) * enemySpeedMultiplier;
+            const speedY = (Math.random() > 0.5 ? 1 : -1) * (0.9 + Math.random() * 1.1) * enemySpeedMultiplier;
+
+            const enemyObj = {
+                element: enemyEl,
+                x: 10 + Math.random() * (fieldWidth - 75),
+                y: 10 + Math.random() * (fieldHeight * 0.40),
+                width: 76,
+                height: 58,
+                speedX: speedX,
+                speedY: speedY,
+                index: index,
+                info: eInfo
+            };
+
+            enemyEl.style.left = `${enemyObj.x}px`;
+            enemyEl.style.top = `${enemyObj.y}px`;
+
+            playField.appendChild(enemyEl);
+            enemies.push(enemyObj);
+        });
+    }
+
+    function updateEnemiesPosition() {
+        const minX = 4;
+        const maxX = fieldWidth - 65;
+        const minY = 4;
+        const maxY = fieldHeight - 75;
+
+        enemies.forEach(enemy => {
+            enemy.x += enemy.speedX;
+            enemy.y += enemy.speedY;
+
+            if (enemy.x <= minX) { enemy.x = minX; enemy.speedX *= -1; }
+            else if (enemy.x >= maxX) { enemy.x = maxX; enemy.speedX *= -1; }
+
+            if (enemy.y <= minY) { enemy.y = minY; enemy.speedY *= -1; }
+            else if (enemy.y >= maxY) { enemy.y = maxY; enemy.speedY *= -1; }
+
+            enemy.element.style.left = `${enemy.x}px`;
+            enemy.element.style.top = `${enemy.y}px`;
+        });
+    }
+
+    function enemyAttack() {
+        if (enemies.length === 0) return;
+        const randomEnemy = enemies[Math.floor(Math.random() * enemies.length)];
+
+        const ebEl = document.createElement('div');
+        ebEl.className = 'enemy-bullet';
+
+        const originX = randomEnemy.x + 30;
+        const originY = randomEnemy.y + 22;
+
+        const targetX = playerPos.x + 13;
+        const targetY = playerPos.y + 13;
+
+        const deltaX = targetX - originX;
+        const deltaY = targetY - originY;
+        const distance = Math.hypot(deltaX, deltaY);
+
+        const bulletSpeed = selectedDifficulty === 'easy' ? 2.5 : 3.5;
+        const vx = (deltaX / distance) * bulletSpeed;
+        const vy = (deltaY / distance) * bulletSpeed;
+
+        const ebObj = {
+            element: ebEl,
+            x: originX,
+            y: originY,
+            vx: vx,
+            vy: vy,
+            owner: randomEnemy.info
+        };
+
+        ebEl.style.left = `${ebObj.x}px`;
+        ebEl.style.top = `${ebObj.y}px`;
+
+        document.getElementById('play-field').appendChild(ebEl);
+        enemyBullets.push(ebObj);
+    }
+
+    function updateEnemyBullets() {
+        const playerRadius = 13;
+        const pCenterX = playerPos.x + playerRadius;
+        const pCenterY = playerPos.y + playerRadius;
+
+        for (let i = enemyBullets.length - 1; i >= 0; i--) {
+            const eb = enemyBullets[i];
+            eb.x += eb.vx;
+            eb.y += eb.vy;
+
+            eb.element.style.left = `${eb.x}px`;
+            eb.element.style.top = `${eb.y}px`;
+
+            let hitObstacle = false;
+            for (let obs of obstacles) {
+                if (eb.x >= obs.x && eb.x <= obs.x + obs.width && eb.y >= obs.y && eb.y <= obs.y + obs.height) {
+                    hitObstacle = true;
+                    break;
+                }
+            }
+
+            if (hitObstacle) {
+                eb.element.remove();
+                enemyBullets.splice(i, 1);
+                continue;
+            }
+
+            const dist = Math.hypot(eb.x - pCenterX, eb.y - pCenterY);
+            if (dist < playerRadius + 3) {
+                playerHealth -= 15;
+                updateHealthUI();
+                playErrorSound();
+
+                const killerInfo = eb.owner;
+
+                eb.element.remove();
+                enemyBullets.splice(i, 1);
+
+                if (playerHealth <= 0) {
+                    finishGame(false, killerInfo);
+                }
+                continue;
+            }
+
+            if (eb.x < -20 || eb.x > fieldWidth + 20 || eb.y < -20 || eb.y > fieldHeight + 20) {
+                eb.element.remove();
+                enemyBullets.splice(i, 1);
+            }
+        }
+    }
+
+    function shootBullet() {
+        playGunshotSound();
+        const btn = document.getElementById('shoot-btn');
+        if (btn) {
+            btn.classList.add('active');
+            setTimeout(() => btn.classList.remove('active'), 100);
+        }
+
+        const bulletEl = document.createElement('div');
+        bulletEl.className = 'bullet';
+        
+        const bulletSpeed = 8.5;
+        const bulletObj = {
+            element: bulletEl,
+            x: playerPos.x + 10,
+            y: playerPos.y + 10,
+            vx: lastDirection.vx * bulletSpeed,
+            vy: lastDirection.vy * bulletSpeed
+        };
+
+        bulletEl.style.left = `${bulletObj.x}px`;
+        bulletEl.style.top = `${bulletObj.y}px`;
+
+        document.getElementById('play-field').appendChild(bulletEl);
+        bullets.push(bulletObj);
+    }
+
+    function updateBullets() {
+        for (let i = bullets.length - 1; i >= 0; i--) {
+            const b = bullets[i];
+            b.x += b.vx;
+            b.y += b.vy;
+
+            b.element.style.left = `${b.x}px`;
+            b.element.style.top = `${b.y}px`;
+
+            let hitObstacle = false;
+            for (let obs of obstacles) {
+                if (b.x >= obs.x && b.x <= obs.x + obs.width && b.y >= obs.y && b.y <= obs.y + obs.height) {
+                    hitObstacle = true;
+                    break;
+                }
+            }
+
+            if (hitObstacle) {
+                b.element.remove();
+                bullets.splice(i, 1);
+                continue;
+            }
+
+            let hit = false;
+            for (let j = 0; j < enemies.length; j++) {
+                const e = enemies[j];
+                if (b.x >= e.x && b.x <= e.x + e.width && b.y >= e.y && b.y <= e.y + e.height) {
+                    hit = true;
+                    checkHit(e.index);
+                    break;
+                }
+            }
+
+            if (hit || b.x < -10 || b.x > fieldWidth + 10 || b.y < -10 || b.y > fieldHeight + 10) {
+                b.element.remove();
+                bullets.splice(i, 1);
+            }
+        }
+    }
+
+    function checkHit(selectedIndex) {
+        const q = activeQuestions[currentQ];
+        if (selectedIndex === q.correct) {
+            playHitSound();
+
+            // RECARGA DE VIDA EN MODO DIFÍCIL
+            if (selectedDifficulty === 'hard') {
+                const healAmount = 35;
+                playerHealth = Math.min(100, playerHealth + healAmount);
+                updateHealthUI();
+                playHealSound();
+                showHealEffect(healAmount);
+            }
+
+            currentQ++;
+            bullets.forEach(b => b.element.remove());
+            bullets = [];
+            loadQuestion();
+        } else {
+            playErrorSound();
+            errorCount++;
+            document.getElementById('errors').innerText = errorCount;
+        }
+    }
+
+    function gameLoop() {
+        updatePlayerPosition();
+        updateEnemiesPosition();
+        updateBullets();
+        updateEnemyBullets();
+    }
+
+    function finishGame(isVictory, killerInfo = null) {
+        clearInterval(timerInterval);
+        clearInterval(gameLoopInterval);
+        clearInterval(enemyShootInterval);
+        stopMusic();
+
+        if (isVictory) {
+            const badgeEl = document.getElementById('final-mode-badge');
+            if (selectedDifficulty === 'easy') {
+                badgeEl.innerText = '🎮 MODE COMPLETED: 🌱 EASY';
+                badgeEl.style.borderColor = '#00ff66';
+                badgeEl.style.color = '#00ff66';
+                badgeEl.style.background = 'rgba(0, 255, 102, 0.15)';
+            } else {
+                badgeEl.innerText = '🎮 MODE COMPLETED: 🔥 HARD';
+                badgeEl.style.borderColor = '#ff3333';
+                badgeEl.style.color = '#ff3333';
+                badgeEl.style.background = 'rgba(255, 51, 51, 0.15)';
+            }
+
+            document.getElementById('final-time').innerText = document.getElementById('timer').innerText;
+            document.getElementById('final-errors').innerText = errorCount;
+            document.getElementById('victory-screen').style.display = 'flex';
+        } else {
+            const kName = killerInfo ? killerInfo.name : "Enemy Operative";
+            const kEmoji = killerInfo ? enemyArt[enemyData.indexOf(killerInfo) % enemyArt.length] : enemyArt[7];
+            const kTaunts = killerInfo ? killerInfo.taunts : ["Better luck next time!"];
+            const randomTaunt = kTaunts[Math.floor(Math.random() * kTaunts.length)];
+
+            document.getElementById('killed-by-text').innerHTML = `You were killed by <strong>${kName}</strong>!`;
+            document.getElementById('killer-emoji').innerHTML = kEmoji;
+            document.getElementById('killer-taunt').innerText = `"${randomTaunt}"`;
+
+            document.getElementById('death-screen').style.display = 'flex';
+        }
+    }
+
+    window.onload = () => {
+        window.addEventListener('resize', updateFieldDimensions);
+        setupTouchControls();
+    };
+</script>
+</body>
+</html>
