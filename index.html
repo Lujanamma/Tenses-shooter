@@ -1,1403 +1,415 @@
 <!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Verb Royale - Tactical Tenses Shooter</title>
-    <style>
-        * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
-        html, body {
-            margin: 0; padding: 0;
-            background: #000;
-            font-family: 'Segoe UI', Impact, sans-serif;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            height: 100vh;
-            width: 100vw;
-            overflow: hidden;
-        }
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Verb Royale — Tactical Tenses</title>
+<meta name="description" content="Learn English verb tenses in an original arcade combat game.">
+<style>
+:root{color-scheme:dark;--bg:#090e12;--panel:#111b22;--line:#293a41;--muted:#94a6ad;--white:#e9f2ed;--lime:#c4ef70;--gold:#f4b558;--red:#ff6475}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 45% 10%,#192931,#080d11 65%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--white)}button,summary{-webkit-tap-highlight-color:transparent;font:inherit;cursor:pointer;color:inherit}button:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}button:disabled{opacity:.4;cursor:default}button{transition:background .16s,border-color .16s,transform .16s}button:not(:disabled):active{transform:translateY(1px)}[hidden]{display:none!important}#app{max-width:1340px;min-height:100dvh;margin:auto;padding:0 28px;display:flex;flex-direction:column}.topbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:12px}.brand-mark{font-size:26px;font-weight:950;letter-spacing:-5px;padding:5px 11px 6px 5px;background:var(--lime);color:#162215;transform:skew(-7deg);border-radius:4px}.brand-mark span{color:#53653c}.brand strong{font-size:14px;letter-spacing:.14em;display:block}.brand small{display:block;font-size:10px;color:var(--muted);letter-spacing:.16em}.top-actions{display:flex;gap:8px}.small-btn{background:#19262d;border:1px solid #3a4c52;border-radius:5px;padding:8px 12px;font-size:13px;font-weight:700}.small-btn:hover,.secondary:hover{background:#2a3a40;border-color:var(--lime)}main{flex:1;display:flex;align-items:center;padding:24px 0}.scene{width:100%}.menu{display:grid;grid-template-columns:1.18fr 1fr;gap:18px;align-items:stretch}.hero,.menu-panel,.mission-panel,.end-inner{border:1px solid #344951;border-radius:12px;background:#101b22;overflow:hidden}.hero{min-height:540px;position:relative;display:flex;align-items:flex-end;background:linear-gradient(160deg,#18332c 0,#102321 44%,#0a141a 100%);isolation:isolate}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 28%,#081218e5 80%),repeating-linear-gradient(0deg,transparent 0 3px,#07121525 3px 4px);z-index:-1}.hero-radar{position:absolute;inset:0;z-index:-2;overflow:hidden;background:radial-gradient(circle at 65% 36%,#477d5c66,transparent 55%)}#heroArt{position:absolute;width:100%;height:100%;object-fit:cover;opacity:.92}.radar-ring{position:absolute;border:1px solid #a8f97c25;border-radius:50%;width:360px;height:360px;top:30%;left:62%;transform:translate(-50%,-50%)}.r2{width:500px;height:500px}.r3{width:680px;height:680px}.radar-sweep{position:absolute;inset:-30%;background:conic-gradient(from 0deg at 60% 47%,transparent 0 285deg,#89f19b25 359deg,transparent);animation:sweep 18s linear infinite}@keyframes sweep{to{transform:rotate(360deg)}}.hero-copy{padding:40px;position:relative}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.15em;color:var(--lime);display:flex;align-items:center;gap:8px}.signal{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--lime);box-shadow:0 0 9px var(--lime);flex-shrink:0}.hero h1,.end h1{font-size:clamp(68px,9.5vw,142px);font-weight:1000;letter-spacing:-.085em;line-height:.78;margin:26px 0;color:#edf5e9;font-stretch:condensed}.hero h1 em{font-style:normal;color:var(--lime)}.hero p{font-size:17px;max-width:330px;line-height:1.5;color:#c0cecd}.hero-info{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.hero-info span{border-top:1px solid #739d8d;padding-top:7px;color:#c1d4ca;font-size:11px;font-weight:800;letter-spacing:.11em}.menu-panel{padding:28px;display:flex;flex-direction:column;gap:18px}.section-line{display:flex;align-items:center;justify-content:space-between;gap:8px}.section-line h2,.section-line h3,h3{font-size:18px;letter-spacing:-.02em;margin:0}.hint{color:var(--muted);font-size:12px}.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mode{background:#16242b;border:1px solid #34464e;border-radius:8px;min-height:150px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:7px}.mode.active{border-color:var(--lime);background:linear-gradient(145deg,#30433a,#16262c);box-shadow:inset 0 0 0 1px #c4ef7036}.mode-icon{font-size:27px;line-height:1;color:var(--lime)}.mode-icon.hard{color:var(--gold)}.mode strong{font-size:23px}.mode small{font-size:13px;color:#a9b9bf}.mode-tag{font-size:10px;color:var(--lime);font-weight:800;letter-spacing:.12em;margin-top:auto}.mode[data-mode=hard] .mode-tag{color:var(--gold)}.dictionary{border:1px solid #34464e;border-radius:7px;background:#0c171d}.dictionary summary{font-weight:750;padding:13px 15px;font-size:14px;display:flex;justify-content:space-between}.dictionary summary span{color:var(--lime);font-size:12px}.translation-list{display:grid;gap:5px;padding:0 12px 10px}.translation-row{display:grid;grid-template-columns:minmax(90px,1fr) 1fr;gap:8px;align-items:center;border:0;background:#18272c;text-align:left;padding:8px;border-radius:4px;font-size:13px;min-height:35px}.translation-row b{color:#e6f0ee;font-weight:650}.translation-row span{color:#bdcda9;font-size:13px}.translation-row .unrevealed{color:#97aaad;font-style:italic;font-size:11px}.brief{border-top:1px solid var(--line);padding-top:16px}.brief p{font-size:15px;line-height:1.55;color:#b8c7c9;margin:9px 0}.vocab{display:inline;padding:0;background:none;border:none;color:inherit;font:inherit;text-decoration:underline;text-decoration-color:#9bceac;text-underline-offset:4px;text-decoration-style:dotted;cursor:help}.vocab:hover,.vocab:focus-visible{color:var(--lime)}.primary,.secondary{font-weight:850;letter-spacing:.02em;border:none;border-radius:6px;min-height:48px;padding:13px 18px}.primary{color:#142417;background:var(--lime);box-shadow:0 4px 0 #6d943f;display:flex;justify-content:space-between;align-items:center;font-size:16px}.primary:hover{background:#dbff9d}.primary.compact{min-height:40px;font-size:14px;justify-content:center}.menu-panel>.primary{margin-top:auto}.secondary{background:#1c2c30;border:1px solid #43575a}.stats{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.8fr auto;gap:10px;margin-bottom:12px}.stat,.mode-label{background:#142027;border:1px solid var(--line);padding:11px 15px;border-radius:7px;min-width:0}.stat small{display:flex;justify-content:space-between;color:#a8b8b9;font-size:11px;font-weight:800;letter-spacing:.12em}.stat strong{display:block;font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:-.035em}.mode-label{color:var(--lime);font-size:13px;display:grid;place-items:center;font-weight:850}.progress-bar,.hp-bg{height:5px;margin-top:8px;border-radius:4px;background:#34444a;overflow:hidden}.hp-bg{height:15px;margin-top:13px}.progress-bar i,.hp-bg i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#5dba92,var(--lime));transition:width .25s}.play-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(285px,1fr);gap:14px;align-items:start}.arena-column{min-width:0}.arena-top{border:1px solid var(--line);border-radius:8px 8px 0 0;background:#112027;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:850;letter-spacing:.095em;color:#c8dad4}.arena-top>span{font-size:10px;color:#8fa7a6}.arena{position:relative;overflow:hidden;border-inline:1px solid #45565b;background:#102020;aspect-ratio:1.6;min-height:350px;max-height:62vh;touch-action:none}#field{display:block;width:100%;height:100%;cursor:crosshair}#feedback{position:absolute;inset:12px 0 auto;text-align:center;pointer-events:none;color:var(--lime);font-size:15px;font-weight:900;letter-spacing:.06em;text-shadow:0 2px 4px #000;opacity:0;transition:opacity .2s;z-index:5}#damageFlash{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 60px #f53c49;opacity:0;transition:opacity .25s}#freeze{position:absolute;inset:0;background:#071317c9;display:grid;place-items:center;z-index:6;backdrop-filter:blur(3px)}.freeze-box{display:grid;justify-items:center;gap:10px;background:#15252be8;border:1px solid #5c7970;padding:23px;border-radius:8px;text-align:center}.pause-symbol{font-size:30px;color:var(--lime)}.freeze-box strong{font-size:21px;letter-spacing:.06em}.freeze-box small{color:#b2c3c1;max-width:215px}.controls{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:#111f25;border:1px solid var(--line);border-radius:0 0 8px 8px;gap:12px}.dpad{display:grid;grid-template-columns:repeat(3,39px);grid-template-rows:repeat(2,35px);gap:4px;touch-action:none}.dpad button{background:#24343b;border:1px solid #52655e;border-bottom-width:3px;border-radius:5px;font-weight:900;color:#eaf2e4;touch-action:none}.dpad button:first-child{grid-column:2}.dpad button:nth-child(2){grid-column:1}.dpad button.active{background:var(--lime);color:#18271a;border-color:var(--lime);transform:translateY(2px)}.controls-copy{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}.controls-copy b{font-size:12px;color:#eef4ed;letter-spacing:.07em}.controls-copy small{font-size:11px}.fire{border:1px solid #ffc478;border-bottom:4px solid #a65631;border-radius:8px;background:linear-gradient(#f4ae61,#d5773e);color:#201510;font-size:20px;font-weight:950;min-width:110px;padding:9px 14px;touch-action:none}.fire small{font-size:11px;display:block;letter-spacing:.12em}.mission-panel{padding:20px;min-height:100%;overflow:visible}.mission-heading{display:flex;justify-content:space-between;align-items:center;gap:8px}.tense-chip{display:inline-flex;margin-top:17px;background:#263d38;border:1px solid #557b61;border-radius:4px;padding:6px 10px;font-size:13px;font-weight:800;color:var(--lime)}#sentence{font-size:clamp(19px,2.4vw,26px);line-height:1.55;font-weight:700;letter-spacing:-.025em;margin:14px 0 5px}.blank{display:inline-block;min-width:72px;border-bottom:3px solid var(--lime);color:var(--lime);text-align:center;font-size:16px;vertical-align:baseline}.link-btn{font-size:13px;color:var(--lime);background:none;border:0;padding:5px 0;text-decoration:underline;text-underline-offset:3px}.translation-inline{background:#243b32;border:1px solid #58766a;border-radius:5px;margin-top:7px;padding:9px 11px;font-size:14px;color:#edffd6;line-height:1.4}.divider{height:1px;background:var(--line);margin:16px 0}.options{display:grid;gap:7px;margin:12px 0}.opt{display:flex;align-items:center;gap:10px;background:#17262e;border:1px solid #30434a;border-radius:5px;padding:8px 10px;font-size:15px;min-height:40px}.letter{border-radius:3px;background:#30423e;border:1px solid #698272;display:inline-grid;place-items:center;min-width:25px;height:25px;color:var(--lime);font-weight:850;font-size:13px}.mission-note{display:flex;align-items:center;gap:8px;font-size:12px;color:#a1b4ab;margin-top:15px}.game-dictionary{display:none;margin-top:12px}.game-dictionary.open{display:block}.dict-title{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;font-weight:800;font-size:14px;color:var(--lime)}.game-dictionary p{font-size:12px;line-height:1.4;color:var(--muted);margin:0;padding:0 12px 10px}.end-inner{max-width:680px;margin:auto;padding:36px;text-align:center;background:radial-gradient(ellipse at top,#28463a,#111d24 65%);display:flex;align-items:center;flex-direction:column;gap:15px}.end-emblem{font-size:66px;color:var(--lime);text-shadow:0 0 36px #c4ef70a6}.end h1{font-size:clamp(37px,7vw,70px);line-height:.95;letter-spacing:-.05em;margin:0}.end p{font-size:15px;color:#b5cac2;max-width:450px;margin:2px}.end-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;margin:8px 0}.end-stats>div{background:#0c181d;border:1px solid #3a5150;border-radius:5px;padding:12px 4px}.end-stats small{display:block;font-size:10px;color:var(--muted);font-weight:bold;letter-spacing:.1em}.end-stats strong{font-size:18px}.end-inner>.primary,.end-inner>.secondary{width:100%;justify-content:center}footer{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:13px 0;font-size:11px;color:#81999a;gap:12px}footer span:first-child{font-weight:850;letter-spacing:.14em}@media(max-width:900px){#app{padding:0 15px}.menu{grid-template-columns:1fr 1fr}.hero-copy{padding:25px}.menu-panel{padding:20px}.play-grid{grid-template-columns:1.4fr 1fr}.mission-panel{padding:14px}.arena{aspect-ratio:1.2;min-height:340px}.controls-copy{display:none}}@media(max-width:680px){#app{padding:0 10px}.topbar{padding:10px 0}.brand-mark{font-size:21px}.brand strong{font-size:11px}.brand small{font-size:9px}.small-btn{font-size:12px;padding:7px 9px}main{padding:12px 0;align-items:flex-start}.menu{grid-template-columns:1fr;gap:10px}.hero{min-height:320px}.hero h1{font-size:clamp(68px,18vw,110px)}.hero-copy{padding:24px}.hero p{font-size:15px;margin:15px 0 0}.hero-info{margin-top:16px}.menu-panel{padding:17px;gap:13px}.mode{min-height:127px}.play-grid{display:flex;flex-direction:column;gap:10px}.arena-column,.mission-panel{width:100%}.mission-panel{order:-1;min-height:0;padding:12px}.mission-heading{gap:4px}.tense-chip{margin-top:8px;padding:4px 8px}#sentence{font-size:19px;line-height:1.5;margin:8px 0 2px}.divider,.mission-note{display:none}.mission-panel>.section-line{margin-top:7px}.options{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}.opt{min-height:30px;padding:3px 6px;font-size:12px;gap:5px}.letter{min-width:20px;height:20px;font-size:11px}.stats{grid-template-columns:1fr .8fr .7fr 1.3fr;gap:5px;margin-bottom:9px}.stat{padding:7px 8px}.stat strong{font-size:18px}.stat small{font-size:9px}.mode-label{display:none}.hp-bg{height:10px;margin-top:10px}.arena{aspect-ratio:1.05;min-height:290px;max-height:47dvh}.controls{padding:8px 11px}.controls-copy{display:flex}.controls-copy small{font-size:10px}.end-inner{padding:22px 15px}.end-stats strong{font-size:15px}.end-stats small{font-size:9px}footer{font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.menu-dictionary .translation-list{max-height:220px;overflow:auto;overscroll-behavior:contain}.freeze-box .secondary{min-height:36px;padding:7px 15px;font-size:13px}.game-dictionary .translation-list{max-height:260px;overflow:auto;overscroll-behavior:contain}@media(max-width:420px){.topbar{align-items:center;gap:6px}.top-actions{gap:4px;flex-wrap:wrap;justify-content:flex-end}.top-actions .small-btn{padding:6px 7px;font-size:10px}.brand{gap:5px}.brand-mark{font-size:19px}.brand strong{font-size:10px;letter-spacing:.06em}.brand small{font-size:8px;letter-spacing:.065em}.mission-heading .eyebrow{font-size:10px}.controls-copy{display:none}.end-stats{grid-template-columns:repeat(2,1fr)}}
 
-        /* Ventana Principal Responsiva */
-        #game-stage {
-            width: 100vw;
-            max-width: 400px;
-            height: 85vh;
-            max-height: 650px;
-            background: #000;
-            position: relative;
-            overflow: hidden;
-            border: 2px solid #ff9900;
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            margin-top: 8px;
-            box-shadow: 0 0 20px rgba(255, 153, 0, 0.3);
-        }
+/* Compact, touch-first interface. */
+.hero{min-height:470px}.menu-panel{gap:14px}.hero-copy{padding:38px}.hero-info{margin-top:24px}.mode{min-height:116px;gap:4px}.mode-icon{font-size:23px}.mode small{font-size:14px;line-height:1.4}.menu-dictionary summary{padding:8px 12px;font-size:13px}.menu-dictionary .translation-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;gap:5px}.menu-dictionary .translation-row{grid-template-columns:minmax(0,1fr) auto;padding:7px;font-size:12px;min-height:30px}.menu-dictionary .translation-row span{font-size:11px}.menu-dictionary .translation-row[aria-expanded=true]{grid-template-columns:1fr}.brief{padding-top:12px}.brief h3{font-size:17px}.instruction-list{margin:9px 0 0;padding-left:18px;display:grid;gap:6px;font-size:15px;color:#c6d3d0;line-height:1.45}.instruction-list li::marker{color:var(--lime)}.instruction-list .vocab{text-align:left}.instruction-list .vocab:hover{color:var(--lime)}.mission-heading{align-items:center}.tense-chip{margin-top:0}.mission-panel{min-height:0}.mission-panel #sentence{margin:12px 0 14px}.dictionary-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;background:#192a30;border:1px solid #3b5655;border-radius:6px;padding:10px 12px;font-size:14px;font-weight:780;text-align:left;gap:8px;margin-top:12px}.dictionary-toggle span{font-size:11px;letter-spacing:.035em;color:var(--lime)}.dictionary-toggle[aria-expanded=true]{border-color:var(--lime);background:#23392f}.game-dictionary{margin-top:5px;border-radius:6px}.game-dictionary .translation-list{padding:7px;max-height:none}.game-dictionary .translation-row{padding:10px 9px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);font-size:14px}.translation-row .unrevealed{text-align:right;font-size:11px;letter-spacing:.03em;color:var(--lime);font-style:normal}.translation-row span{overflow-wrap:anywhere}.translation-row:hover{background:#28403a}.controls{padding:10px 16px}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,40px)}.dpad button{font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;gap:3px}.dpad button small{font-size:10px;color:#b6c5c6;font-weight:800}.dpad button.active small{color:#152c23}.fire{min-height:70px;min-width:142px}.freeze-box{padding:15px 20px;gap:9px}.freeze-box .secondary{font-size:13px}.freeze-box strong{font-size:19px}#field:focus-visible{outline:none}.translation-inline{font-size:14px;margin:8px 0}.end-inner{margin:15px auto}.end-inner .end-emblem{font-size:58px}
+@media(max-width:680px){
+ #app{padding:0 8px max(7px,env(safe-area-inset-bottom));min-height:100dvh}.topbar{padding:8px 0;min-height:46px;gap:6px}.top-actions{flex-wrap:nowrap;gap:4px}.top-actions .small-btn{font-size:11px;padding:6px 8px;white-space:nowrap}.brand{gap:7px}.brand-mark{font-size:21px}.brand strong{font-size:10px}.brand small{font-size:8px}.hero{min-height:183px;max-height:200px}.hero-copy{padding:16px 20px}.hero h1{font-size:clamp(52px,14vw,96px);margin:13px 0 0;line-height:.82}.hero-info{margin-top:12px;gap:8px}.hero-info span{font-size:8px;padding-top:4px}.hero-copy .eyebrow{font-size:9px}.menu-panel{padding:13px;gap:10px}.menu-panel .section-line h2{font-size:16px}.mode{min-height:86px;gap:3px;padding:8px 11px}.mode-icon{font-size:18px}.mode strong{font-size:19px;line-height:1}.mode small{font-size:12px;line-height:1.3}.menu-dictionary .translation-list{max-height:160px;overflow:auto}.menu-dictionary .translation-row{font-size:11px;padding:6px}.brief{padding-top:9px}.brief h3{font-size:15px}.instruction-list{font-size:13px;line-height:1.4;gap:5px;margin-top:6px;padding-left:15px}.menu-panel>.primary{min-height:45px;padding:10px 14px}.translation-inline{font-size:13px;padding:7px 9px}
+ #app:has(#game:not([hidden])){height:100dvh;min-height:530px;overflow:hidden;display:flex;flex-direction:column}
+ #app:has(#game:not([hidden])) main{min-height:0;flex:1;display:flex;align-items:stretch;padding:6px 0 0}
+ #game:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:0}
+ #game .stats{flex-shrink:0;margin-bottom:6px;gap:4px}
+ #game .stat{padding:6px 7px}#game .stat strong{font-size:17px;line-height:1.15}#game .stat small{font-size:9px;letter-spacing:.06em}#game .progress-bar{margin-top:4px;height:3px}#game .hp-bg{margin-top:7px;height:9px}
+ #game .play-grid{display:flex;flex:1;min-height:0;flex-direction:column;align-items:stretch;gap:6px}
+ #game .mission-panel{position:relative;order:-1;flex-shrink:0;padding:8px 10px;z-index:10;overflow:visible;border-radius:7px}
+ .mission-heading .tense-chip{margin:0;padding:4px 7px;font-size:12px;line-height:1.1}.mission-heading .link-btn{font-size:11px;padding:4px 6px}.mission-panel #sentence{font-size:19px;line-height:1.38;margin:7px 0 5px;min-height:27px}.blank{min-width:53px;font-size:13px;border-bottom-width:2px}
+ .dictionary-toggle{margin-top:5px;padding:6px 9px;font-size:12px;min-height:29px}.dictionary-toggle span{font-size:10px}
+ .game-dictionary{position:absolute;top:calc(100% + 1px);left:0;right:0;margin:0;box-shadow:0 14px 32px #000a;z-index:20}.game-dictionary .translation-list{max-height:212px;overflow:auto}.game-dictionary .translation-row{font-size:13px;padding:8px}
+ .mission-panel .translation-inline{padding:5px 7px;margin:4px 0;line-height:1.35;font-size:12px}
+ #game .arena-column{display:flex;flex:1;min-height:0;flex-direction:column;width:100%}.arena-top{flex-shrink:0;padding:6px 9px;font-size:10px}.arena-top>span{font-size:9px}
+ #game .arena{flex:1;min-height:175px;height:auto;max-height:none;aspect-ratio:auto;touch-action:none}
+ #game .controls{flex-shrink:0;padding:6px 12px;min-height:93px;touch-action:none;gap:12px}.dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,38px);gap:3px}.dpad button{font-size:20px}.dpad button small{font-size:9px}.fire{min-width:126px;height:70px;min-height:0;font-size:21px}
+ .freeze-box{padding:12px 18px;gap:6px}.freeze-box .pause-symbol{font-size:22px}.freeze-box strong{font-size:17px}.freeze-box .primary,.freeze-box .secondary{min-height:33px;padding:6px 10px}
+ #feedback{font-size:12px;top:5px}#menu{gap:8px}
+}
+@media(max-width:370px){.top-actions .small-btn{padding:5px 5px;font-size:10px}.brand{gap:4px}.brand strong{font-size:9px}.brand small{font-size:8px}.hero{min-height:166px;max-height:180px}.instruction-list{font-size:12px}.mission-panel #sentence{font-size:17px}.dpad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,37px)}}
+@media(max-height:650px) and (max-width:680px){#game .controls{min-height:82px;padding:5px 10px}.dpad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,33px)}.fire{height:64px}.mission-panel #sentence{font-size:17px}}
+@media(max-width:680px) and (orientation:landscape){#app:has(#game:not([hidden])){height:auto;min-height:100dvh;overflow:auto}#game .arena{min-height:280px}}
+@media(max-width:680px){#app{padding-top:env(safe-area-inset-top)}#app:has(#game:not([hidden])) #game .arena{min-height:140px}} 
 
-        /* Cabecera Superior */
-        #top-header {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 2px 6px 0 6px;
-            z-index: 300;
-            pointer-events: none;
-            background: rgba(8, 12, 16, 0.95);
-            border-bottom: 1.5px solid rgba(255, 153, 0, 0.5);
-            flex-shrink: 0;
-        }
+/* A single floating word gloss, anchored to the selected English word. */
+.word-bubble{position:fixed;z-index:9999;max-width:min(245px,calc(100vw - 20px));padding:9px 13px;border:1px solid #a6d974;border-radius:8px;color:#f6ffdf;background:#263d30;font-size:14px;line-height:1.35;font-weight:700;box-shadow:0 6px 20px #0009;pointer-events:none;overflow-wrap:anywhere;--arrow-left:50%;transform-origin:var(--arrow-left) 100%;animation:gloss-in .12s ease-out}
+.word-bubble::after{content:"";position:absolute;left:var(--arrow-left);bottom:-6px;width:10px;height:10px;transform:translateX(-50%) rotate(45deg);background:#263d30;border-right:1px solid #a6d974;border-bottom:1px solid #a6d974}
+.word-bubble.below{transform-origin:var(--arrow-left) 0%}.word-bubble.below::after{top:-6px;bottom:auto;border:0;border-top:1px solid #a6d974;border-left:1px solid #a6d974}
+@keyframes gloss-in{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.vocab.gloss-active{color:var(--lime);background:#41593866;border-radius:3px;text-decoration-color:var(--lime)}
+.instruction-list .vocab{display:inline;line-height:inherit;margin:0;white-space:normal}.mission-heading .tense-chip{max-width:100%}
+.power-dictionary-title{color:#b7c9a1;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin:3px 9px 3px;border-top:1px solid #33494a;padding-top:7px}
+#powerRows{padding-top:1px}.power-dictionary-title+.translation-list .translation-row{font-size:12px}.power-dictionary-title+.translation-list .translation-row span{font-size:12px}
+@media(max-width:680px){.word-bubble{font-size:14px;padding:8px 11px}.game-dictionary.open{max-height:min(300px,42dvh);overflow-y:auto;overscroll-behavior:contain}.game-dictionary .translation-list{max-height:none;overflow:visible}.game-dictionary .power-dictionary-title+.translation-list .translation-row{padding:7px}.instruction-list .vocab{padding:0;min-height:0}}
 
-        .hud-top {
-            display: flex; gap: 4px; justify-content: space-between; width: 100%;
-            background: rgba(10, 15, 20, 0.95);
-            padding: 2px 4px;
-            border-radius: 4px;
-            border: 1px solid #ff9900;
-        }
-        .stat { font-size: 8.5px; font-weight: bold; letter-spacing: 0.3px; }
-        .stat span { color: #ff9900; }
-        .stat-err span { color: #ff3333; }
-
-        /* Oración en Inglés */
-        #mission-box {
-            margin: 2px 0;
-            background: rgba(0, 0, 0, 0.9);
-            border: 1.5px solid #00ccff;
-            padding: 2px 5px;
-            text-align: center;
-            border-radius: 4px;
-            width: 100%;
-            box-shadow: 0 2px 5px rgba(0,204,255,0.25);
-            pointer-events: auto;
-        }
-        #tense-info { color: #00ccff; font-size: 8px; text-transform: uppercase; letter-spacing: 1px; font-weight: bold; }
-        #sentence { font-size: 10.5px; margin-top: 1px; color: #fff; text-shadow: 1px 1px 2px #000; font-weight: bold; line-height: 1.1; }
-
-        /* Campo de Juego */
-        #play-field {
-            position: relative;
-            width: 100%;
-            flex-grow: 1;
-            overflow: hidden;
-            background-size: cover;
-            background-position: center;
-            transition: background 0.5s ease;
-            background-image: radial-gradient(rgba(255,255,255,.08) 1px, transparent 1px);
-            background-size: 22px 22px;
-        }
-
-        /* Banner Nombre del Escenario */
-        #stage-banner {
-            position: absolute;
-            top: 4px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: rgba(0,0,0,0.8);
-            border: 1px solid #ff9900;
-            color: #ff9900;
-            padding: 1px 6px;
-            border-radius: 8px;
-            font-size: 8px;
-            font-weight: bold;
-            letter-spacing: 1px;
-            z-index: 150;
-            pointer-events: none;
-            text-transform: uppercase;
-        }
-
-        /* Float Heal Text Effect */
-        .heal-popup {
-            position: absolute;
-            color: #00ff66;
-            font-size: 14px;
-            font-weight: bold;
-            text-shadow: 0 0 6px #000;
-            z-index: 280;
-            pointer-events: none;
-            animation: floatUp 0.8s ease-out forwards;
-        }
-        @keyframes floatUp {
-            0% { opacity: 1; transform: translateY(0); }
-            100% { opacity: 0; transform: translateY(-25px); }
-        }
-
-        /* Obstáculos Estáticos */
-        .obstacle {
-            position: absolute;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            font-size: 18px;
-            z-index: 110;
-            pointer-events: none;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.8));
-        }
-
-        /* Enemigos Emojis */
-        .enemy-target {
-            position: absolute;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            z-index: 180;
-            pointer-events: none;
-            width: 76px;
-            height: auto;
-            min-height: 58px;
-            overflow: visible;
-        }
-
-        .answer-badge {
-            position: relative;
-            display: block;
-            background: linear-gradient(180deg,#fff3a6,#ffad22);
-            color: #17100a;
-            font-weight: 900;
-            font-size: 10px;
-            line-height: 1.15;
-            padding: 3px 6px;
-            border-radius: 5px;
-            border: 2px solid #fff;
-            box-shadow: 0 2px 0 #713b0b, 0 3px 8px rgba(0,0,0,.95);
-            white-space: nowrap;
-            margin-bottom: 3px;
-            max-width: 100px;
-            min-height: 15px;
-            overflow: visible;
-            text-overflow: clip;
-            text-align: center;
-            z-index: 3;
-            text-shadow: 0 1px rgba(255,255,255,.35);
-        }
-        .enemy-target .emoji-avatar { flex: 0 0 34px; }
-        #top-header { z-index: 300; }
-        #play-field { overflow: visible; }
-
-        .emoji-avatar { width:34px; height:34px; display:block; filter:drop-shadow(0 3px 4px rgba(0,0,0,.95)); }
-        .enemy-art { width:34px; height:34px; display:block; }
-        .obstacle svg { width:30px; height:30px; filter:drop-shadow(0 3px 3px #000); }
-        #player { background:linear-gradient(145deg,#ffcf79,#e77b16); border:2px solid #fff; border-radius:9px 9px 7px 7px; width:27px; height:29px; font-size:0; box-shadow:0 0 10px #ff9900,inset 0 -5px 0 rgba(0,0,0,.25); }
-        #player::before { content:""; position:absolute; width:12px; height:12px; top:-9px; border-radius:50%; background:linear-gradient(#ffe0b0,#b86b35); border:2px solid #252525; box-shadow:0 -4px 0 -1px #303b46; }
-        #player::after { content:""; position:absolute; width:5px; height:15px; right:-6px; top:2px; border-radius:3px; background:#303b46; border:1px solid #aab7c2; transform:rotate(-25deg); }
-        .obstacle { width:32px; height:32px; }
-
-        /* Jugador Humano */
-        #player {
-            position: absolute;
-            width: 26px; height: 26px;
-            background: #ff9900;
-            border: 2px solid #ffffff;
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 13px;
-            z-index: 250;
-            pointer-events: none;
-            box-shadow: 0 0 8px #ff9900, inset 0 0 3px #000;
-            color: #000;
-            font-weight: bold;
-        }
-
-        /* Puntero Direccional */
-        #aim-arrow {
-            position: absolute;
-            width: 5px; height: 5px;
-            background: #00ffff;
-            border-radius: 50%;
-            box-shadow: 0 0 6px #00ffff;
-            z-index: 260;
-            pointer-events: none;
-        }
-
-        /* Proyectiles / Balas del Jugador */
-        .bullet {
-            position: absolute;
-            width: 5px; height: 5px;
-            background: #ffff00;
-            border: 1px solid #ff3300;
-            border-radius: 50%;
-            box-shadow: 0 0 5px #ffff00;
-            z-index: 220;
-            pointer-events: none;
-        }
-
-        /* Balas Teledirigidas Enemigas */
-        .enemy-bullet {
-            position: absolute;
-            width: 8px; height: 8px;
-            background: radial-gradient(circle, #ffffff 0%, #ff0055 60%, #990000 100%);
-            border: 1px solid #ffffff;
-            border-radius: 50%;
-            box-shadow: 0 0 5px #ff0055;
-            z-index: 230;
-            pointer-events: none;
-        }
-
-        /* Barra Inferior Adaptada */
-        #bottom-bar {
-            width: 100%;
-            background: rgba(8, 12, 16, 0.98);
-            border-top: 2px solid #ff9900;
-            display: flex;
-            flex-direction: column;
-            padding: 2px 10px 6px 10px;
-            z-index: 300;
-            flex-shrink: 0;
-            height: 135px;
-        }
-
-        #operator-header {
-            display: flex; align-items: center; justify-content: space-between;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
-            padding-bottom: 2px; margin-bottom: 2px;
-        }
-        .operator-title {
-            display: flex; align-items: center; gap: 3px;
-        }
-        .portrait-avatar { font-size: 10px; background: #2a3528; padding: 1px 2px; border-radius: 3px; border: 1px solid #ff9900; }
-        .portrait-info { font-size: 8px; }
-        .portrait-info strong { color: #ff9900; font-size: 8.5px; margin-right: 2px; }
-
-        /* Barra de Vida */
-        #health-container {
-            display: flex; align-items: center; gap: 3px;
-        }
-        .health-bar-bg {
-            width: 65px; height: 7px;
-            background: #222;
-            border: 1px solid #555;
-            border-radius: 2px;
-            overflow: hidden;
-        }
-        #health-bar-fill {
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, #ff3333, #00ff66);
-            transition: width 0.15s ease-out;
-        }
-        .health-text { font-size: 8px; font-weight: bold; color: #00ff66; }
-
-        #controls-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-grow: 1;
-            padding-top: 2px;
-        }
-
-        /* BOTONES WASD EL DOBLE DE GRANDES (52px de ancho y alto) */
-        #wasd-hud {
-            display: flex; flex-direction: column; align-items: center; gap: 3px;
-        }
-        .key-row { display: flex; gap: 3px; }
-        .key-cap {
-            width: 52px; height: 52px;
-            background: #1a222a;
-            border: 2px solid #00ccff;
-            border-radius: 6px;
-            display: flex; justify-content: center; align-items: center;
-            font-size: 18px; font-weight: bold; color: #fff;
-            transition: background 0.1s;
-            cursor: pointer;
-            box-shadow: 0 2px 4px rgba(0,204,255,0.2);
-        }
-        .key-cap.active {
-            background: #00ccff;
-            color: #000;
-            box-shadow: 0 0 12px #00ccff;
-        }
-
-        /* Botón FIRE */
-        #shoot-btn {
-            width: 62px; height: 62px;
-            background: radial-gradient(circle, #ff3333 0%, #990000 100%);
-            border: 2.5px solid #fff;
-            border-radius: 50%;
-            color: #fff;
-            font-weight: bold;
-            font-size: 11px;
-            cursor: pointer;
-            box-shadow: 0 0 10px rgba(255, 51, 51, 0.7);
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            transition: transform 0.05s;
-        }
-        #shoot-btn:active, #shoot-btn.active {
-            transform: scale(0.92);
-            background: #ff6666;
-            box-shadow: 0 0 15px #ff0000;
-        }
-
-        /* OVERLAYS / PANTALLAS */
-        .overlay-screen {
-            position: absolute; top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(5, 8, 12, 0.97);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            z-index: 999;
-            padding: 16px;
-            text-align: center;
-        }
-
-        .btn-action {
-            margin-top: 10px;
-            padding: 10px 22px;
-            font-size: 13px;
-            background: #ff9900;
-            border: none;
-            font-weight: bold;
-            cursor: pointer;
-            border-radius: 6px;
-            color: #000;
-            box-shadow: 0 0 10px rgba(255, 153, 0, 0.6);
-            width: 80%;
-            max-width: 250px;
-        }
-        .btn-action:hover { background: #fff; }
-
-        /* Estilos Selector de Dificultad */
-        .mode-selector {
-            display: flex;
-            gap: 10px;
-            margin: 10px 0;
-            width: 100%;
-            justify-content: center;
-        }
-        .mode-btn {
-            flex: 1;
-            padding: 10px 5px;
-            border: 2px solid #555;
-            background: #111a22;
-            color: #aaa;
-            font-weight: bold;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 12px;
-            transition: all 0.2s;
-        }
-        .mode-btn.selected-easy {
-            border-color: #00ff66;
-            background: rgba(0, 255, 102, 0.2);
-            color: #00ff66;
-            box-shadow: 0 0 8px rgba(0, 255, 102, 0.4);
-        }
-        .mode-btn.selected-hard {
-            border-color: #ff3333;
-            background: rgba(255, 51, 51, 0.2);
-            color: #ff3333;
-            box-shadow: 0 0 8px rgba(255, 51, 51, 0.4);
-        }
-
-        /* Estilos de la Pantalla de Instrucciones */
-        .instruction-card {
-            background: rgba(20, 28, 36, 0.9);
-            border: 1px solid #00ccff;
-            border-radius: 8px;
-            padding: 8px 12px;
-            text-align: left;
-            font-size: 10.5px;
-            line-height: 1.35;
-            margin: 6px 0;
-            color: #d1f0ff;
-        }
-        .instruction-card ul { margin: 3px 0; padding-left: 16px; }
-
-        /* Estilos Pantalla Derrota */
-        .killer-portrait {
-            font-size: 50px;
-            margin: 6px 0;
-            filter: drop-shadow(0 0 12px #ff0055);
-            animation: pulse 1.2s infinite alternate;
-        }
-        @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.15); } }
-
-        .taunt-box {
-            font-style: italic;
-            color: #ff6688;
-            font-size: 12px;
-            background: rgba(255, 0, 85, 0.15);
-            border: 1px dashed #ff0055;
-            padding: 6px 10px;
-            border-radius: 6px;
-            margin: 4px 0;
-        }
-
-        /* Estilos Pantalla Victoria con Modo Destacado */
-        .player-hero-portrait {
-            font-size: 55px;
-            margin: 6px 0;
-            filter: drop-shadow(0 0 15px #00ff66);
-        }
-        
-        .mode-badge-victory {
-            display: inline-block;
-            background: rgba(0, 204, 255, 0.2);
-            border: 1.5px solid #00ccff;
-            color: #00ffff;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: bold;
-            margin: 6px 0;
-            letter-spacing: 0.5px;
-        }
-
-        .classroom-notice {
-            background: rgba(0, 204, 255, 0.15);
-            border: 1.5px solid #00ccff;
-            color: #00ffff;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-weight: bold;
-            font-size: 11px;
-            margin-top: 6px;
-        }
-
-        /* Polished mission screens */
-        .overlay-screen {
-            background:
-              radial-gradient(ellipse at 50% 0%, rgba(0,204,255,.22), transparent 48%),
-              radial-gradient(ellipse at 100% 100%, rgba(255,153,0,.18), transparent 45%),
-              linear-gradient(145deg, rgba(8,18,32,.98), rgba(12,31,48,.98) 55%, rgba(28,18,30,.98));
-            border: 2px solid rgba(105,220,255,.8);
-            box-shadow: inset 0 0 35px rgba(0,204,255,.12), 0 0 28px rgba(0,0,0,.75);
-            overflow: hidden;
-        }
-        .overlay-screen::before {
-            content: "";
-            position: absolute;
-            inset: 7px;
-            border: 1px solid rgba(255,255,255,.13);
-            border-radius: 12px;
-            pointer-events: none;
-        }
-        #start-screen h1, #victory-screen h1, #death-screen h2 {
-            text-shadow: 0 0 12px currentColor, 0 3px 0 rgba(0,0,0,.65);
-        }
-        #start-screen .instruction-card {
-            background: linear-gradient(135deg,rgba(14,43,61,.96),rgba(15,25,39,.96));
-            border: 1px solid #38d9ff;
-            box-shadow: inset 0 0 18px rgba(0,204,255,.09), 0 5px 14px rgba(0,0,0,.3);
-        }
-        .killer-portrait, .player-hero-portrait {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 76px;
-            height: 76px;
-            border-radius: 22px;
-            background: radial-gradient(circle at 35% 25%,rgba(255,255,255,.25),transparent 35%),linear-gradient(145deg,#243f58,#101827);
-            border: 2px solid rgba(255,255,255,.45);
-            box-shadow: 0 0 22px rgba(0,204,255,.24), inset 0 -8px 18px rgba(0,0,0,.35);
-        }
-        .killer-portrait { border-color: #ff5577; box-shadow: 0 0 22px rgba(255,0,85,.35); }
-        .player-hero-portrait { border-color: #4dff9b; box-shadow: 0 0 22px rgba(0,255,102,.3); }
-        .taunt-box, .classroom-notice {
-            box-shadow: 0 4px 14px rgba(0,0,0,.25);
-        }
-        .btn-action {
-            box-shadow: 0 4px 0 #8a4a05, 0 7px 16px rgba(0,0,0,.45), 0 0 16px rgba(255,153,0,.22);
-            transition: transform .12s ease, filter .12s ease;
-        }
-        .btn-action:active { transform: translateY(2px); filter: brightness(1.12); }
-        /* Illustrated operator sprite override */
-        #player { background:linear-gradient(145deg,#ffcf79,#e77b16); border:2px solid #fff; border-radius:9px 9px 7px 7px; width:27px; height:29px; font-size:0; box-shadow:0 0 10px #ff9900,inset 0 -5px 0 rgba(0,0,0,.25); }
-        #player::before { content:""; position:absolute; width:12px; height:12px; top:-9px; border-radius:50%; background:linear-gradient(#ffe0b0,#b86b35); border:2px solid #252525; box-shadow:0 -4px 0 -1px #303b46; }
-        #player::after { content:""; position:absolute; width:5px; height:15px; right:-6px; top:2px; border-radius:3px; background:#303b46; border:1px solid #aab7c2; transform:rotate(-25deg); }
-    </style>
+</style>
 </head>
 <body>
-
-<div id="game-stage">
-    <!-- START SCREEN -->
-    <div id="start-screen" class="overlay-screen">
-        <h1 style="font-size: 20px; color: #ff9900; margin: 0 0 4px 0;">🎮 VERB ROYALE</h1>
-        <p style="font-size: 11px; color: #00ccff; margin: 0;">TACTICAL VERB TENSE TRAINING</p>
-        
-        <p style="font-size: 10px; color: #fff; margin: 8px 0 2px 0; font-weight: bold;">SELECT DIFFICULTY:</p>
-        <div class="mode-selector">
-            <button class="mode-btn selected-easy" id="btn-mode-easy">
-                🌱 EASY MODE<br><span style="font-size:8.5px; font-weight:normal;">Slower enemies and simpler sentences</span>
-            </button>
-            <button class="mode-btn" id="btn-mode-hard">
-                🔥 HARD MODE<br><span style="font-size:8.5px; font-weight:normal;">Faster enemies and HP recovery on correct hits</span>
-            </button>
-        </div>
-
-        <div class="instruction-card">
-            <strong>📋 MISSION BRIEFING:</strong>
-            <ul>
-                <li><strong>Movement:</strong> Use the <strong>WASD</strong> buttons to move and aim.</li>
-                <li><strong>Shoot:</strong> Press <strong>FIRE</strong> to shoot in your current direction.</li>
-                <li><strong>Objective:</strong> Eliminate the enemy carrying the <strong>correct answer</strong>.</li>
-                <li><strong>Health:</strong> In Hard Mode, hitting the correct target restores <strong>+35 HP</strong>!</li>
-            </ul>
-        </div>
-
-        <button class="btn-action" id="start-game-btn">START GAME 🚀</button>
-    </div>
-
-    <!-- PANTALLA 2: GAME OVER -->
-    <div id="death-screen" class="overlay-screen" style="display: none;">
-        <h2 style="font-size: 16px; color: #ff3333; margin: 0; letter-spacing: 1px;">MISSION FAILED - K.I.A.</h2>
-        <p style="font-size: 12px; margin: 4px 0 0 0;" id="killed-by-text">You were killed by <strong>T-Rex</strong>!</p>
-
-        <div class="killer-portrait" id="killer-emoji">🦖</div>
-        <p style="font-size: 10px; color: #aaa; margin: 0;">ENEMY TAUNT:</p>
-        <div class="taunt-box" id="killer-taunt">"Too slow, soldier! Learn your tenses next time!"</div>
-
-        <button class="btn-action" id="restart-death-btn">PLAY AGAIN 🔄</button>
-    </div>
-
-    <!-- PANTALLA 3: FELICITACIONES CON MODO ELEGIDO DESTACADO -->
-    <div id="victory-screen" class="overlay-screen" style="display: none;">
-        <h1 style="font-size: 20px; color: #ff9900; margin: 0;">MISSION ACCOMPLISHED! 🎉</h1>
-        <p style="font-size: 11px; color: #00ff66; margin: 2px 0;">You have successfully completed the grammar mission!</p>
-
-        <div class="player-hero-portrait">🧍‍♂️🏆</div>
-
-        <div class="mode-badge-victory" id="final-mode-badge">🎮 MODE: 🌱 EASY</div>
-
-        <p style="font-size: 11.5px; margin: 2px 0;">⏱️ Total Time: <strong id="final-time" style="color:#ff9900">00:00</strong></p>
-        <p style="font-size: 11.5px; margin: 2px 0;">💥 Errors: <strong id="final-errors" style="color:#ff3333">0</strong></p>
-
-        <div class="classroom-notice">
-            📸 <strong>IMPORTANT:</strong><br>
-            Remember to upload a screenshot of this screen to your classroom.
-        </div>
-
-        <button class="btn-action" id="restart-victory-btn">PLAY AGAIN 🔄</button>
-    </div>
-
-    <!-- Cabecera Superior -->
-    <div id="top-header">
-        <div class="hud-top">
-            <div class="stat">⏱️ TIME: <span id="timer">00:00</span></div>
-            <div class="stat stat-err">💥 ERRORS: <span id="errors">0</span></div>
-            <div class="stat">🎯 PROGRESS: <span id="progress">1/12</span></div>
-        </div>
-
-        <div id="mission-box">
-            <div id="tense-info">INITIALIZING...</div>
-            <div id="sentence">LOADING MISSION...</div>
-        </div>
-    </div>
-
-    <!-- Campo de Juego -->
-    <div id="play-field">
-        <div id="stage-banner">STAGE: SKY FORTRESS</div>
-        <!-- Jugador Humano -->
-        <div id="player">🧍‍♂️</div>
-        <div id="aim-arrow"></div>
-    </div>
-
-    <!-- Barra Inferior de Controles + Barra de Vida -->
-    <div id="bottom-bar">
-        <div id="operator-header">
-            <div class="operator-title">
-                <span class="portrait-avatar">🎖️</span>
-                <div class="portrait-info">
-                    <strong>ELITE OPERATOR</strong> Grammar Sergeant
-                </div>
-            </div>
-
-            <!-- Health Bar HUD -->
-            <div id="health-container">
-                <span style="font-size: 8px;">❤️ HP:</span>
-                <div class="health-bar-bg">
-                    <div id="health-bar-fill"></div>
-                </div>
-                <span class="health-text" id="health-val">100 HP</span>
-            </div>
-        </div>
-
-        <div id="controls-row">
-            <div id="wasd-hud">
-                <div class="key-row">
-                    <div class="key-cap" id="key-w">W</div>
-                </div>
-                <div class="key-row">
-                    <div class="key-cap" id="key-a">A</div>
-                    <div class="key-cap" id="key-s">S</div>
-                    <div class="key-cap" id="key-d">D</div>
-                </div>
-            </div>
-
-            <button id="shoot-btn">
-                🔫<br>FIRE
-            </button>
-        </div>
-    </div>
+<div id="app">
+<header class="topbar"><div class="brand"><div class="brand-mark">V<span>R</span></div><div><strong>VERB ROYALE</strong><small>TACTICAL TENSES</small></div></div><div class="top-actions"><button id="audioToggle" class="small-btn" aria-pressed="false">Sound: on</button><button id="pauseBtn" class="small-btn" disabled>Pause</button></div></header>
+<main>
+<section id="menu" class="menu scene">
+<div class="hero">
+<div class="hero-radar"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><div class="radar-sweep"></div><canvas id="heroArt" width="700" height="440" aria-hidden="true"></canvas></div>
+<div class="hero-copy"><div class="eyebrow"><span class="signal"></span> ENGLISH GAME</div><h1>VERB<br><em>ROYALE</em></h1><div class="hero-info"><span>12 MISSIONS</span><span>6 ARENAS</span><span>2 MODES</span></div></div></div>
+<div class="menu-panel">
+<div class="section-line"><h2>Choose a mode</h2></div>
+<div class="mode-grid"><button class="mode active" data-mode="easy" aria-pressed="true"><span class="mode-icon">◈</span><strong>Easy</strong><small>Simple tenses<br>Slow enemies</small></button><button class="mode" data-mode="hard" aria-pressed="false"><span class="mode-icon hard">✦</span><strong>Hard</strong><small>More tenses<br>Faster enemies</small></button></div>
+<details class="dictionary menu-dictionary"><summary>Dictionary <span>EN → ES ▾</span></summary><div class="translation-list" id="menuDict"></div></details>
+<div class="brief"><h3>Instructions</h3>
+<ul class="instruction-list" id="instructions"></ul></div>
+<button id="startBtn" class="primary">Play <span> ▸</span></button>
+</div></section>
+<section id="game" class="scene" hidden>
+<div class="stats"><div class="stat"><small>MISSION</small><strong id="progress">01 / 12</strong><div class="progress-bar"><i id="progressFill"></i></div></div><div class="stat"><small>TIME</small><strong id="timer">00:00</strong></div><div class="stat"><small>ERRORS</small><strong id="errors">0</strong></div><div class="stat hp"><small>HEALTH <span id="hpNum">100%</span></small><div class="hp-bg"><i id="hpFill"></i></div></div><div id="modeLabel" class="mode-label">EASY</div></div>
+<div class="play-grid"><div class="arena-column">
+<div class="arena-top"><div><span class="signal"></span> <span id="arenaName">SKY FORTRESS</span></div><span id="arenaIndex">SECTOR 01</span></div>
+<div id="arena" class="arena"><canvas id="field" tabindex="0" aria-label="Combat arena. Move with WASD and tap to fire."></canvas><div id="feedback" role="status"></div><div id="damageFlash"></div><div id="freeze" hidden><div class="freeze-box"><span class="pause-symbol">Ⅱ</span><strong id="freezeTitle">PAUSED</strong><small id="freezeText" hidden></small><button id="resumeBtn" class="primary compact">Resume</button><button id="quitBtn" class="secondary">Main menu</button></div></div></div>
+<div class="controls"><div class="dpad"><button data-key="w" aria-label="Move up">↑<small>W</small></button><button data-key="a" aria-label="Move left">←<small>A</small></button><button data-key="s" aria-label="Move down">↓<small>S</small></button><button data-key="d" aria-label="Move right">→<small>D</small></button></div><button id="fireBtn" class="fire">✦ FIRE</button></div></div>
+<aside class="mission-panel">
+<div class="mission-heading"><div class="tense-chip"><button id="tense" class="vocab"></button></div></div>
+<p id="sentence"></p>
+<button id="dictToggle" class="dictionary-toggle" aria-expanded="false">Dictionary <span>EN → ES&nbsp; ▾</span></button>
+<div class="dictionary game-dictionary" id="gameDictionary"><div id="optionDict" class="translation-list"></div><div id="powerDict" hidden><div class="power-dictionary-title">Powers</div><div id="powerRows" class="translation-list"></div></div></div>
+</aside></div>
+</section>
+<section id="endScreen" class="end scene" hidden><div class="end-inner"><div class="end-emblem" id="endEmblem">✦</div><div class="eyebrow" id="endLabel">OPERATION COMPLETE</div><h1 id="endTitle">YOU WIN!</h1><p id="endMessage"></p><div class="end-stats"><div><small>MODE</small><strong id="endMode"></strong></div><div><small>TIME</small><strong id="endTime"></strong></div><div><small>ERRORS</small><strong id="endErrors"></strong></div><div><small>COMPLETED</small><strong id="endProgress"></strong></div></div><p id="classroomNotice">Take a screenshot and send it to your class.</p><button id="againBtn" class="primary">Play again</button><button id="menuBtn" class="secondary">Main menu</button></div></section>
+</main>
 </div>
-
+<div id="wordBubble" role="status" aria-live="polite" class="word-bubble" hidden><span id="wordBubbleText"></span></div>
 <script>
-    const enemyData = [
-        { emoji: "🦖", name: "T-Rex", taunts: ["Roar! Your grammar is extinct!", "I ate your tense for breakfast!"] },
-        { emoji: "🤡", name: "Evil Clown", taunts: ["Is your grammar a joke?", "Honk honk! Better study more!"] },
-        { emoji: "🥷", name: "Ninja", taunts: ["You didn't see that bullet coming!", "Silent but lethal grammar!"] },
-        { emoji: "🐻", name: "Grizzly Bear", taunts: ["Grizzly defeat! Try again, soldier!", "Claws and flawless grammar!"] },
-        { emoji: "👽", name: "Alien", taunts: ["Your English skills are out of this world... badly!", "Take me to your English teacher!"] },
-        { emoji: "🤖", name: "Cyborg", taunts: ["Grammar error detected in target!", "My targeting CPU is superior!"] },
-        { emoji: "👹", name: "Ogre", taunts: ["Ogre smash incorrect answers!", "No entry to the next tense!"] },
-        { emoji: "💀", name: "Skeleton", taunts: ["You're bone dry on correct answers!", "Rattling your bones with bad tenses!"] },
-        { emoji: "👾", name: "Space Invader", taunts: ["Game over, human!", "Invaded and defeated!"] },
-        { emoji: "👺", name: "Goblin", taunts: ["Hehehe! Outplayed by a goblin!", "Snack time for goblins!"] }
-    ];
+// Original exercise topics preserved, with clearer contextual clues and localized glosses.
+const makeQ = (tense,sentence,options,translations,correct=0) => ({tense,sentence,options,translations,correct});
+const EASY = [
+makeQ("Present Simple","She ___ a good book every night.",["reads","is reading","readed","reading","will reads"],["lee","está leyendo","leyó (forma no estándar)","leyendo","leerá (forma no estándar)"]),
+makeQ("Present Continuous","Listen! The baby ___ right now.",["cries","is crying","cried","will cry","cry"],["llora","está llorando","lloró","llorará","llorar"],1),
+makeQ("Past Simple","I ___ my homework yesterday.",["finish","finishes","finished","will finish","finishing"],["termino","termina","terminé","terminaré","terminando"],2),
+makeQ("Future Simple","They ___ soccer tomorrow afternoon.",["play","played","will play","are play","plays"],["juegan","jugaron","jugarán","están jugar (literal)","juega"],2),
+makeQ("Present Perfect","We ___ already eaten our meal.",["have","has","are","were","had been"],["hemos / tenemos","ha / tiene","somos / estamos","éramos / estábamos","habíamos estado"]),
+makeQ("Past Continuous","Tom ___ TV while his mom was cooking.",["watches","was watching","will watch","watch","has watched"],["mira","estaba mirando","mirará","mirar","ha mirado"],1),
+makeQ("Present Simple","He ___ to school every day.",["walks","is walking","walked","will walk","walking"],["camina","está caminando","caminó","caminará","caminando"]),
+makeQ("Present Continuous","Look! It ___ outside!",["rains","is raining","rained","will rain","has rained"],["llueve","está lloviendo","llovió","lloverá","ha llovido"],1),
+makeQ("Past Simple","She ___ a new bike last week.",["buys","is buying","bought","will buy","has bought"],["compra","está comprando","compró","comprará","ha comprado"],2),
+makeQ("Future Simple","I ___ you with your bags later.",["help","helped","will help","am help","helps"],["ayudo","ayudé","ayudaré","estoy ayudar (literal)","ayuda"],2),
+makeQ("Present Perfect","They ___ lived here for five years.",["have","has","are","were","had"],["han / tienen","ha / tiene","son / están","eran / estaban","habían / tenían"]),
+makeQ("Past Continuous","We ___ sleeping when the phone rang.",["are","was","were","will be","have been"],["estamos","estaba","estábamos","estaremos","hemos estado"],2)
+];
+const HARD = [
+makeQ("Present Simple","Every day, she ___ to school.",["goes","is going","went","will go"],["va","está yendo","fue","irá"]),
+makeQ("Present Continuous","Look! He ___ in the park.",["runs","is running","ran","will run"],["corre","está corriendo","corrió","correrá"],1),
+makeQ("Present Perfect","We ___ this film three times.",["saw","have seen","are seeing","will see"],["vimos","hemos visto","estamos viendo","veremos"],1),
+makeQ("Present Perfect Continuous","She ___ for two hours and is still reading.",["has been reading","is reading","read","will read"],["ha estado leyendo","está leyendo","leyó","leerá"]),
+makeQ("Past Simple","Yesterday, I ___ my room.",["clean","have cleaned","cleaned","will clean"],["limpio","he limpiado","limpié","limpiaré"],2),
+makeQ("Past Continuous","At eight last night, we ___ dinner.",["eat","were eating","will eat","have eaten"],["comemos","estábamos comiendo","comeremos","hemos comido"],1),
+makeQ("Past Perfect","Before I arrived, they ___ dinner.",["eat","have eaten","had eaten","are eating"],["comen","han comido","habían comido","están comiendo"],2),
+makeQ("Past Perfect Continuous","He ___ for an hour before the bus came.",["had been waiting","has been waiting","waits","will wait"],["había estado esperando","ha estado esperando","espera","esperará"]),
+makeQ("Future Simple","I promise I ___ you tomorrow.",["called","will call","have called","call"],["llamé","llamaré","he llamado","llamo"],1),
+makeQ("Future Continuous","At eight tomorrow, we ___ TV.",["will watch","will be watching","watched","have watched"],["miraremos","estaremos mirando","miramos (pasado)","hemos mirado"],1),
+makeQ("Future Perfect","By Friday, I ___ my homework.",["finish","will have finished","am finishing","finished"],["termino","habré terminado","estoy terminando","terminé"],1),
+makeQ("Future Perfect Continuous","By next year, she ___ here for five years.",["will have been living","will be living","lives","had lived"],["habrá estado viviendo","estará viviendo","vive","había vivido"])
+];
+const WORDS = {
+she:"ella",a:"un / una",good:"bueno/a",book:"libro",every:"cada / todos los",night:"noche",listen:"escucha",the:"el / la / los / las",baby:"bebé",right:"justo",now:"ahora",i:"yo",my:"mi",homework:"tarea",yesterday:"ayer",they:"ellos/as",soccer:"fútbol",tomorrow:"mañana",afternoon:"tarde",we:"nosotros/as",already:"ya",eaten:"comido",our:"nuestro/a",meal:"comida",tom:"Tom (nombre propio)",tv:"televisión",while:"mientras",his:"su (de él)",mom:"mamá",was:"era / estaba",cooking:"cocinando",he:"él",to:"a / hacia",school:"escuela",single:"cada uno / solo",day:"día",look:"mira",it:"ello (sujeto impersonal)",outside:"afuera",new:"nuevo/a",bike:"bicicleta",last:"pasado/a",week:"semana",you:"tú / vos / ustedes",with:"con",your:"tu / tus",bags:"bolsos",later:"más tarde",lived:"vivido",here:"aquí",for:"durante / por",five:"cinco",years:"años",sleeping:"durmiendo",when:"cuando",phone:"teléfono",rang:"sonó",morning:"mañana",commander:"comandante",team:"equipo",enemy:"enemigo",area:"zona / área",three:"tres",times:"veces",today:"hoy",two:"dos",hours:"horas",and:"y",is:"es / está",still:"todavía / aún",working:"trabajando",scout:"explorador",flag:"bandera",rested:"descansé",map:"mapa",before:"antes de",help:"ayuda",arrived:"llegó",base:"base",game:"juego",started:"comenzó",promises:"promete",soon:"pronto",at:"a las / en","9":"nueve",pm:"p. m.",zone:"zona",by:"para / antes de",mission:"misión",next:"próximo/a",year:"año",ten:"diez",in:"en",park:"parque",this:"este / esta",film:"película",reading:"leyendo",room:"habitación",eight:"ocho",dinner:"cena",an:"un / una",hour:"hora",bus:"autobús",came:"llegó / vino",promise:"prometo",friday:"viernes",living:"viviendo"
+};
+const TENSES = {"Present Simple":"Presente simple","Present Continuous":"Presente continuo","Past Simple":"Pasado simple","Future Simple":"Futuro simple","Present Perfect":"Presente perfecto","Past Continuous":"Pasado continuo","Present Perfect Continuous":"Presente perfecto continuo","Past Perfect":"Pasado perfecto","Past Perfect Continuous":"Pasado perfecto continuo","Future Continuous":"Futuro continuo","Future Perfect":"Futuro perfecto","Future Perfect Continuous":"Futuro perfecto continuo"};
+const MENU_DICT=[["Easy","Fácil"],["Hard","Difícil"],["Simple tenses","Tiempos verbales simples"],["More tenses","Más tiempos verbales"],["Slow enemies","Enemigos lentos"],["Faster enemies","Enemigos más rápidos"]];
+
+// Short contextual glosses; no complete instructions or questions are revealed.
+const INSTRUCTION_PARTS = [
+ [["Move","Muévete"]," ",["with","con"]," ",["WASD","teclas WASD"],", ",["arrow keys","teclas de flecha"]," ",["or","o"]," ",["buttons","botones"],"."],
+ [["Shoot","Dispara"]," ",["with","con"]," ",["Space","barra espaciadora"],", ",["FIRE","disparar"]," ",["or","o"]," ",["by tapping","tocando"]," ",["an enemy","un enemigo"],"."],
+ [["Read","Lee"]," ",["the sentence","la oración"],". ",["Hit","Dispara a"]," ",["the enemy","el enemigo"]," ",["with","con"]," ",["the right answer","la respuesta correcta"],"."],
+ [["In","En"]," ",["Hard mode","modo difícil"],", ",["some","algunos"]," ",["enemies","enemigos"]," ",["have","tienen"]," ",["special powers","poderes especiales"],"."]
+];
+
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id);
+const canvas=$("field"),ctx=canvas.getContext("2d");
+const random=(a,b)=>a+Math.random()*(b-a), clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const LETTERS="ABCDE";
+const arenas=[
+ {name:"Sky Base",ground:"#314848",alt:"#263e41",line:"#648e91",accent:"#95c6c5",type:"deck"},
+ {name:"Rock Valley",ground:"#4c382d",alt:"#3d2b23",line:"#7b5943",accent:"#de996b",type:"rock"},
+ {name:"Robot Base",ground:"#172f2d",alt:"#10231f",line:"#3a6551",accent:"#75f1a1",type:"deck"},
+ {name:"Ice Cave",ground:"#29495d",alt:"#233b4c",line:"#5c89a8",accent:"#a9e8fa",type:"ice"},
+ {name:"Lava Zone",ground:"#38282b",alt:"#2d2022",line:"#664042",accent:"#f28c60",type:"lava"},
+ {name:"Desert Base",ground:"#534b32",alt:"#423b2b",line:"#847b52",accent:"#e1c980",type:"rock"}
+];
+const enemyTypes=[
+ {name:"Crimson Bot",color:"#e96265",light:"#ffc49b",shape:0},
+ {name:"Violet Sentinel",color:"#9d80df",light:"#e0cafb",shape:1},
+ {name:"Cyan Hunter",color:"#54b9d9",light:"#a2ffff",shape:2},
+ {name:"Amber Drone",color:"#e3a450",light:"#fff0af",shape:3},
+ {name:"Verdant Guard",color:"#7dbd73",light:"#caffad",shape:4}
+];
+let mode="easy",questions=[],round=0,errors=0,health=100,elapsed=0,attackTime=0,nextAttack=0,playing=false,paused=false,pauseReason="",muted=false,world={w:700,h:460},player={x:350,y:400,angle:-Math.PI/2},enemies=[],obstacles=[],shots=[],hostile=[],particles=[],decor=[],keys={},lastTime=0,lastShot=0,roundDelay=0,flash=0,feedbackTime=0,arena=arenas[0],lastEnemy=null,layoutFrame=0,runToken=0,attackOrder=[],attackCursor=0,pendingAttacks=[],slowTime=0;
+const cfg={easy:{count:5,speed:27,interval:2.25,bullet:99,damage:7,heal:15},hard:{count:4,speed:96,interval:.84,bullet:160,damage:9,heal:38}};
+const POWERS={
+ fast:{label:"FAST",color:"#f9d167",es:"Rápido · se mueve siempre más rápido"},
+ shield:{label:"SHIELD",color:"#80eaff",es:"Escudo · bloquea un impacto"},
+ double:{label:"2 SHOTS",color:"#ffb7a3",es:"Doble disparo · dispara dos proyectiles"},
+ burst:{label:"BURST",color:"#ffb866",es:"Ráfaga · dispara tres veces seguidas"},
+ chase:{label:"CHASE",color:"#ff788b",es:"Persigue · se acerca al jugador"},
+ ice:{label:"ICE",color:"#91dfff",es:"Hielo · ralentiza por un momento"},
+ warp:{label:"WARP",color:"#ddb2ff",es:"Teletransporte · cambia de lugar"},
+ heavy:{label:"HEAVY",color:"#fbd675",es:"Pesado · proyectil grande y más fuerte"}
+};
+const POWER_ORDER=Object.keys(POWERS);
+function shuffle(arr){arr=[...arr];for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];}return arr}
+function timeLabel(t){return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0")}
+function rounded(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function path(c,pts,fill,stroke,width=1){c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.lineWidth=width;c.strokeStyle=stroke;c.stroke()}}
+function circle(c,x,y,r,color){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=color;c.fill()}
+function drawBot(c,x,y,angle,color,light,size=1,type=0,hero=false,t=0){
+ c.save();c.translate(x,y);c.scale(size,size);c.rotate(angle+Math.PI/2);
+ c.fillStyle="#030a0c90";c.beginPath();c.ellipse(1,8,23,15,0,0,Math.PI*2);c.fill();
+ // Boots, shoulder guards, body, visor, emissive details.
+ rounded(c,-15,4,12,18,4);c.fillStyle="#122327";c.fill();rounded(c,3,4,12,18,4);c.fill();
+ c.fillStyle="#435456";c.fillRect(-13,15,8,4);c.fillRect(5,15,8,4);
+ path(c,[[-18,-8],[-24,-2],[-22,12],[-12,13],[-8,-5]],"#263b40","#081316",1.5);
+ path(c,[[18,-8],[24,-2],[22,12],[12,13],[8,-5]],"#263b40","#081316",1.5);
+ const g=c.createLinearGradient(-18,-12,18,18);g.addColorStop(0,light);g.addColorStop(.32,color);g.addColorStop(1,"#263a3b");
+ path(c,[[-14,-12],[14,-12],[18,2],[13,15],[-13,15],[-18,2]],g,"#09191d",2);
+ path(c,[[-12,-5],[12,-5],[8,11],[-8,11]],"#25363b","#516e6e",1);c.fillStyle=color;c.fillRect(-5,4,10,4);
+ if(type===1){path(c,[[-15,-14],[-22,-23],[-7,-20]],color,"#0f2025",1);path(c,[[15,-14],[22,-23],[7,-20]],color,"#0f2025",1)}
+ if(type===3){circle(c,-18,-3,6,color);circle(c,18,-3,6,color)}
+ if(type===4){path(c,[[-17,-14],[-12,-25],[-6,-16]],light,"#0c1b20",1);path(c,[[17,-14],[12,-25],[6,-16]],light,"#0c1b20",1)}
+ const helmet=c.createLinearGradient(-12,-24,12,0);helmet.addColorStop(0,"#e0e4d9");helmet.addColorStop(.12,color);helmet.addColorStop(1,"#34444a");
+ rounded(c,-13,-24,26,24,type===2?11:6);c.fillStyle=helmet;c.fill();c.strokeStyle="#101d23";c.lineWidth=2;c.stroke();
+ rounded(c,-10,-19,20,8,3);c.fillStyle="#07191e";c.fill();c.save();c.shadowColor=light;c.shadowBlur=8;c.fillStyle=light;c.fillRect(-7,-16,type===2?14:5,3);if(type!==2)c.fillRect(2,-16,5,3);c.restore();
+ c.fillStyle=light;c.fillRect(-2,-22,4,2);
+ if(hero){path(c,[[16,4],[21,4],[24,-19],[21,-26],[17,-23]],"#263e43","#101c1d",1.5);c.fillStyle=light;c.fillRect(18,-22,3,11);c.fillStyle="#91ae8f";c.fillRect(17,-27,7,3)}
+ else{c.fillStyle="#263b40";c.fillRect(-20,-10,7,14);c.fillRect(13,-10,7,14);}
+ c.restore();
+}
+function drawHero(){const c=$("heroArt").getContext("2d"),w=700,h=440;c.clearRect(0,0,w,h);const g=c.createRadialGradient(440,130,20,440,130,360);g.addColorStop(0,"#6a9e665f");g.addColorStop(1,"#12292800");c.fillStyle=g;c.fillRect(0,0,w,h);c.save();c.translate(0,20);c.strokeStyle="#8fbc9140";c.lineWidth=1;for(let x=-200;x<w+400;x+=70){c.beginPath();c.moveTo(x,0);c.lineTo(x-230,h);c.stroke()}for(let y=0;y<h;y+=55){c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke()}c.restore();drawBot(c,455,135,-.95,"#c4ef70","#f5ffcb",4.7,2,true);drawBot(c,620,95,2.4,"#db826c","#ffdebd",1.9,0);drawBot(c,330,45,2.6,"#8ea3b8","#c8f0f8",1.6,2);drawBot(c,570,300,1.5,"#9a75d4","#e5c6ff",2.3,1);c.strokeStyle="#ddffae90";c.lineWidth=2;c.strokeRect(345,32,220,220);for(let i=0;i<4;i++){c.fillStyle="#c4ef70";c.fillRect(345+(i%2)*214,32+Math.floor(i/2)*214,6,6)}}
+drawHero();
+function seedDecor(){decor=[];for(let i=0;i<140;i++)decor.push({x:Math.random(),y:Math.random(),s:random(1,5),a:random(.04,.22)})}
+function drawGround(c){
+ const {w,h}=world, bg=c.createLinearGradient(0,0,w,h);bg.addColorStop(0,arena.ground);bg.addColorStop(1,arena.alt);c.fillStyle=bg;c.fillRect(0,0,w,h);
+ const tile=58;
+ for(let y=0;y<h;y+=tile){for(let x=0;x<w;x+=tile){c.fillStyle=((x/tile+y/tile)%2===0)?"#ffffff06":"#0000000c";c.fillRect(x,y,tile,tile);c.strokeStyle=arena.line+"44";c.strokeRect(x+.5,y+.5,tile-1,tile-1);if(arena.type==="deck"){c.fillStyle="#111f22aa";c.fillRect(x+4,y+4,3,3);c.fillRect(x+tile-7,y+tile-7,3,3)}}}
+ for(const p of decor){c.fillStyle=arena.accent+Math.floor(p.a*255).toString(16).padStart(2,"0");c.fillRect(p.x*w,p.y*h,p.s,p.s/2)}
+ c.save();c.globalAlpha=.24;c.strokeStyle=arena.accent;c.lineWidth=2;c.setLineDash([9,9]);c.strokeRect(18,18,w-36,h-36);c.setLineDash([]);c.beginPath();c.arc(w/2,h/2,Math.min(w,h)*.25,0,Math.PI*2);c.stroke();c.beginPath();c.moveTo(w/2-16,h/2);c.lineTo(w/2+16,h/2);c.moveTo(w/2,h/2-16);c.lineTo(w/2,h/2+16);c.stroke();c.restore();
+ for(let i=0;i<7;i++){let x=9+i*16;c.strokeStyle="#e6c05c70";c.lineWidth=5;c.beginPath();c.moveTo(x,0);c.lineTo(x+13,13);c.stroke();c.beginPath();c.moveTo(w-x,h);c.lineTo(w-x-13,h-13);c.stroke();}
+ const vignette=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.15,w/2,h/2,Math.max(w,h)*.65);vignette.addColorStop(0,"#00000000");vignette.addColorStop(1,"#0000008c");c.fillStyle=vignette;c.fillRect(0,0,w,h);
+}
+function drawObstacle(o){const c=ctx,{x,y,r}=o;c.save();c.translate(x,y);c.fillStyle="#03090b70";c.beginPath();c.ellipse(4,6,r+5,r*.8,0,0,Math.PI*2);c.fill();
+ if(arena.type==="deck"){let g=c.createLinearGradient(-r,-r,r,r);g.addColorStop(0,"#9db0ad");g.addColorStop(.30,arena.line);g.addColorStop(1,"#27383a");rounded(c,-r,-r,r*2,r*2,4);c.fillStyle=g;c.fill();c.strokeStyle="#101c20";c.lineWidth=3;c.stroke();rounded(c,-r+5,-r+5,r*2-10,r*2-10,2);c.fillStyle="#293b3f";c.fill();c.strokeStyle=arena.accent;c.lineWidth=1;c.stroke();for(let i=-r+9;i<r-3;i+=6){c.fillStyle=arena.accent+"55";c.fillRect(i,-r+8,3,r*2-16)}}else{path(c,[[-r,-r*.3],[-r*.55,-r*.92],[r*.25,-r],[r*.95,-r*.15],[r*.7,r*.8],[-r*.35,r]],arena.line,"#111b20",2);path(c,[[-r,-r*.3],[-r*.55,-r*.92],[r*.25,-r],[0,0],[-r*.35,r]],arena.accent+"88");path(c,[[0,0],[r*.25,-r],[r*.95,-r*.15],[r*.7,r*.8]],arena.alt);if(arena.type==="ice"||arena.type==="lava"){c.strokeStyle=arena.accent;c.shadowColor=arena.accent;c.shadowBlur=6;c.lineWidth=2;c.beginPath();c.moveTo(-r*.5,-r*.6);c.lineTo(0,0);c.lineTo(r*.4,r*.6);c.stroke()}}
+ c.restore()}
+function drawTarget(e){const c=ctx, t=enemyTypes[e.type],a=Math.atan2(player.y-e.y,player.x-e.x),power=POWERS[e.power];
+ if(e.shield){c.save();c.strokeStyle="#80eaff";c.shadowColor="#80eaff";c.shadowBlur=12;c.lineWidth=2.6;c.beginPath();c.arc(e.x,e.y,23,0,Math.PI*2);c.stroke();c.fillStyle="#81e9ff18";c.fill();c.restore()}
+ if(e.power==="fast"){c.save();c.strokeStyle="#f9d16799";c.lineWidth=3;c.lineCap="round";for(const off of [-5,5]){c.beginPath();c.moveTo(e.x+off,e.y);c.lineTo(e.x+off-e.vx*.22,e.y-e.vy*.22);c.stroke()}c.restore()}
+ if(e.power==="warp"&&e.warpWait<.6){c.save();c.strokeStyle=power.color;c.globalAlpha=.3+.5*Math.sin(e.warpWait*22)**2;c.lineWidth=2;c.beginPath();c.arc(e.x,e.y,24+e.warpWait*9,0,Math.PI*2);c.stroke();c.restore()}
+ if(e.power==="heavy"){c.save();circle(c,e.x,e.y,22,"#fbd67525");c.restore()}
+ drawBot(c,e.x,e.y,a,t.color,t.light,e.power==="heavy"?.9:.76,e.type,false);
+ if(power&&(e.power!=="shield"||e.shield)){c.save();c.textAlign="center";c.textBaseline="middle";c.font="800 10px system-ui";const w=c.measureText(power.label).width+12;rounded(c,e.x-w/2,e.y+20,w,15,4);c.fillStyle="#071317e8";c.fill();c.strokeStyle=power.color+"99";c.lineWidth=.8;c.stroke();c.fillStyle=power.color;c.fillText(power.label,e.x,e.y+27.5);c.restore()}
+}
+function drawLabels(){
+ const c=ctx, labels=[];c.save();c.font="700 13px system-ui";
+ for(const e of enemies){const w=Math.min(world.w-12,Math.max(49,c.measureText(e.text).width+22));const x=clamp(e.x-w/2,4,world.w-w-4), y=clamp(e.y-41,3,world.h-27);labels.push({e,x,y,w,h:25,baseY:y})}
+ // Move overlapping captions a short distance vertically, keeping a visible line to their robot.
+ for(let k=0;k<4;k++)for(let i=0;i<labels.length;i++)for(let j=i+1;j<labels.length;j++){const a=labels[i],b=labels[j];if(a.x<b.x+b.w+3&&a.x+a.w+3>b.x&&Math.abs(a.y-b.y)<28){let upper=a.y<=b.y?a:b,lower=upper===a?b:a;let gap=28-(lower.y-upper.y);upper.y=clamp(upper.y-gap*.5,3,world.h-27);lower.y=clamp(lower.y+gap*.5,3,world.h-27)}}
+ for(const r of labels){const e=r.e,t=enemyTypes[e.type],{x,y,w,h}=r;e.labelRect={x,y,w,h};if(Math.abs(y-r.baseY)>4){c.strokeStyle=t.color+"a0";c.lineWidth=1;c.beginPath();c.moveTo(clamp(e.x,x+6,x+w-6),y+h);c.lineTo(e.x,e.y-13);c.stroke()}rounded(c,x,y,w,h,5);c.fillStyle="#0a161df5";c.fill();c.strokeStyle=e.shield?"#80eaff":t.color;c.lineWidth=1.4;c.stroke();c.textAlign="center";c.textBaseline="middle";c.fillStyle="#f4f7f2";c.font="700 13px system-ui";c.fillText(e.text,x+w/2,y+h/2,w-10)}
+ c.restore()
+}
+function draw(){
+ if(!playing)return;const c=ctx;
+ c.setTransform(canvas.width/world.w,0,0,canvas.height/world.h,0,0);c.clearRect(0,0,world.w,world.h);drawGround(c);obstacles.forEach(drawObstacle);
+ for(const p of hostile){c.save();const col=p.color||"#ff6a82",r=p.radius||4;c.shadowColor=col;c.shadowBlur=12;c.strokeStyle=col+"90";c.lineWidth=p.radius>5?4:3;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*.07,p.y-p.vy*.07);c.stroke();circle(c,p.x,p.y,r,col);circle(c,p.x,p.y,Math.max(2,r*.45),"#fff2d5");c.restore();}
+ for(const s of shots){c.save();c.shadowColor="#e3ffa2";c.shadowBlur=14;c.strokeStyle="#dbff94";c.lineWidth=3;c.beginPath();c.moveTo(s.x,s.y);c.lineTo(s.x-s.vx*.045,s.y-s.vy*.045);c.stroke();circle(c,s.x,s.y,3,"#f5ffdf");c.restore()}
+ enemies.forEach(drawTarget);drawLabels();
+ c.save();c.strokeStyle="#d4ff9f9c";c.setLineDash([4,5]);c.lineWidth=1.5;c.beginPath();c.arc(player.x,player.y,21,0,Math.PI*2);c.stroke();c.setLineDash([]);c.strokeStyle="#d4ff9f90";c.beginPath();c.moveTo(player.x+Math.cos(player.angle)*24,player.y+Math.sin(player.angle)*24);c.lineTo(player.x+Math.cos(player.angle)*47,player.y+Math.sin(player.angle)*47);c.stroke();c.restore();
+ drawBot(c,player.x,player.y,player.angle,"#b9d978","#f2ffbf",0.86,2,true);if(slowTime>0){c.save();c.strokeStyle="#91dfff";c.lineWidth=2;c.setLineDash([3,4]);c.beginPath();c.arc(player.x,player.y,24,0,Math.PI*2);c.stroke();c.restore()}
+ for(const p of particles){c.globalAlpha=Math.max(0,p.life/p.max);circle(c,p.x,p.y,p.r,p.color)}c.globalAlpha=1;
+}
+function resize(){const rect=canvas.getBoundingClientRect();if(rect.width<1||rect.height<1)return;const old={...world};world={w:rect.width,h:rect.height};const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(world.w*dpr);canvas.height=Math.round(world.h*dpr);const sx=world.w/old.w,sy=world.h/old.h;if(playing){for(const obj of [player,...enemies,...obstacles,...shots,...hostile]){obj.x*=sx;obj.y*=sy;}player.x=clamp(player.x,20,world.w-20);player.y=clamp(player.y,30,world.h-20);}draw()}
+new ResizeObserver(()=>{cancelAnimationFrame(layoutFrame);layoutFrame=requestAnimationFrame(resize)}).observe($("arena"));
+function burst(x,y,color,n=18){for(let i=0;i<n;i++){const a=random(0,Math.PI*2),v=random(20,130),life=random(.18,.55);particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,r:random(1,3.6),life,max:life,color})}}
+function setFeedback(text,color="#c4ef70"){const el=$("feedback");el.textContent=text;el.style.color=color;el.style.opacity="1";feedbackTime=1.4}
+function updateHUD(){ $("progress").textContent=String(Math.min(round+1,questions.length)).padStart(2,"0")+" / "+questions.length;$("progressFill").style.width=(round/questions.length*100)+"%";$("timer").textContent=timeLabel(elapsed);$("errors").textContent=errors;$("hpNum").textContent=Math.max(0,Math.round(health))+"%";$("hpFill").style.width=clamp(health,0,100)+"%";$("hpFill").style.background=health<30?"#ff6475":"linear-gradient(90deg,#5dba92,#c4ef70)";}
+function makeTranslationRow(label,translation){const b=document.createElement("button");b.className="translation-row";b.type="button";b.setAttribute("aria-expanded","false");const l=document.createElement("b");l.textContent=label;const r=document.createElement("span");r.className="unrevealed";r.textContent="ES ▾";b.append(l,r);b.onclick=()=>{const show=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",String(show));r.className=show?"":"unrevealed";r.textContent=show?translation:"ES ▾";sound("ui")};return b}
+MENU_DICT.forEach(([a,b])=>$("menuDict").append(makeTranslationRow(a,b)));
+const gloss=$("wordBubble"),glossText=$("wordBubbleText");let activeGloss=null;
+function positionGloss(){
+ if(!activeGloss||gloss.hidden)return;
+ const anchor=activeGloss.getBoundingClientRect();
+ if(anchor.bottom<0||anchor.top>window.innerHeight){hideGloss();return}
+ const box=gloss.getBoundingClientRect();
+ const center=anchor.left+anchor.width/2, left=clamp(center-box.width/2,8,window.innerWidth-box.width-8);
+ const below=anchor.top-box.height-9<8;
+ let top=below?anchor.bottom+9:anchor.top-box.height-9;
+ top=clamp(top,8,window.innerHeight-box.height-8);
+ gloss.classList.toggle("below",below);gloss.style.left=left+"px";gloss.style.top=top+"px";gloss.style.setProperty("--arrow-left",clamp(center-left,12,box.width-12)+"px");
+}
+function hideGloss(restore=true){
+ if(activeGloss){activeGloss.classList.remove("gloss-active");activeGloss.removeAttribute("aria-describedby");activeGloss.setAttribute("aria-expanded","false")}
+ activeGloss=null;gloss.hidden=true;
+ if(restore&&playing&&paused&&pauseReason==="gloss")resume();
+}
+function showGloss(el,es){
+ if(activeGloss===el){hideGloss();return}
+ hideGloss(false);activeGloss=el;el.classList.add("gloss-active");el.setAttribute("aria-describedby","wordBubble");el.setAttribute("aria-expanded","true");
+ if(playing&&!paused)pause("gloss");
+ glossText.textContent=es;gloss.hidden=false;gloss.style.left="0px";gloss.style.top="0px";positionGloss();sound("ui");
+}
+function vocab(text,es){
+ const b=document.createElement("button");b.className="vocab";b.type="button";b.textContent=text;b.setAttribute("aria-expanded","false");b.onclick=()=>showGloss(b,es);return b
+}
+for(const row of INSTRUCTION_PARTS){const li=document.createElement("li");for(const part of row){li.append(typeof part==="string"?document.createTextNode(part):vocab(part[0],part[1]))}$("instructions").append(li)}
+document.addEventListener("click",e=>{if(activeGloss&&!e.target.closest?.(".vocab"))hideGloss()});
+document.addEventListener("keydown",e=>{if(activeGloss&&e.key==="Escape"){e.preventDefault();e.stopImmediatePropagation();hideGloss()}},{capture:true});
+window.addEventListener("resize",positionGloss);window.addEventListener("scroll",positionGloss,true);
+function configureMission(q){
+ hideGloss(false);
+ const tense=$("tense");tense.textContent=q.tense;tense.setAttribute("aria-expanded","false");tense.onclick=()=>showGloss(tense,TENSES[q.tense]);
+ const sent=$("sentence");sent.replaceChildren();
+ for(const token of q.sentence.split(/(___|[A-Za-z]+|\d+)/g)){if(!token)continue;if(token==="___"){let b=document.createElement("span");b.className="blank";b.textContent="____";sent.append(b)}else if(/^[a-z0-9]+$/i.test(token)){sent.append(vocab(token,WORDS[token.toLowerCase()]||token))}else sent.append(document.createTextNode(token))}
+ $("optionDict").replaceChildren();closeDictionary();
+ q.choices.forEach(o=>$("optionDict").append(makeTranslationRow(o.text,o.es)));
+}
+function configurePowerDictionary(){
+ const powers=[...new Set(enemies.map(e=>e.power).filter(Boolean))];$("powerDict").hidden=!powers.length;$("powerRows").replaceChildren();for(const p of powers)$("powerRows").append(makeTranslationRow(POWERS[p].label,POWERS[p].es))
+}
+function newRound(){
+ if(round>=questions.length){finish(true);return}
+ arena=arenas[round%arenas.length];$("arenaName").textContent=arena.name.toUpperCase();$("arenaIndex").textContent="SECTOR "+String(round%arenas.length+1).padStart(2,"0");
+ const q=questions[round];configureMission(q);shots=[];hostile=[];enemies=[];obstacles=[];particles=[];seedDecor();roundDelay=0;attackTime=0;nextAttack=mode==="hard"?2.05:3.2;pendingAttacks=[];slowTime=0;
+ player={x:world.w*.5,y:world.h*.82,angle:-Math.PI/2};
+ const n=q.choices.length,columns=world.w<480?(mode==="hard"?2:3):n,rowCount=Math.ceil(n/columns);
+ const specialCount=mode==="hard"?(round===0?1:round<6?2:3):0;
+ const specialSlots=shuffle(Array.from({length:n},(_,i)=>i)).slice(0,specialCount);
+ const powerStart=round===0?0:1+Math.min(round-1,5)*2+Math.max(0,round-6)*3;
+ for(let i=0;i<n;i++){
+  const row=Math.floor(i/columns),cnt=Math.min(columns,n-row*columns),col=i%columns;
+  const x=world.w<480?(col+.5)/cnt*world.w:(col+1)/(cnt+1)*world.w,y=world.h*(rowCount===1?.28:.21+row*.27);
+  const a=random(-Math.PI,Math.PI),si=specialSlots.indexOf(i),power=si>=0?POWER_ORDER[(powerStart+si)%POWER_ORDER.length]:null;
+  const speed=cfg[mode].speed*(world.w<480?.93:1)*(power==="fast"?1.66:power==="heavy"?.82:power==="chase"?1.05:1);
+  enemies.push({x,y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,speed,type:i%enemyTypes.length,idx:i,text:q.choices[i].text,correct:q.choices[i].correct,power,shield:power==="shield",warpWait:random(3,4.7)})
+ }
+ attackOrder=shuffle(enemies);attackCursor=0;configurePowerDictionary();
+ // Sparse cover placements outside the starting positions.
+ for(const s of [[.21,.66],[.79,.66],[.5,.57]]){if(world.w<480&&s[0]===.5)continue;obstacles.push({x:world.w*s[0],y:world.h*s[1],r:Math.min(20,world.w*.047)})}
+ updateHUD();draw();sound("round");
+}
+function start(){
+ hideGloss(false);initAudio();stopMusic();mode=mode||"easy";questions=shuffle(mode==="easy"?EASY:HARD).map(q=>({...q,choices:shuffle(q.options.map((text,i)=>({text,es:q.translations[i],correct:i===q.correct})))}));round=errors=elapsed=0;health=100;lastEnemy=null;flash=0;$("damageFlash").style.opacity="0";$("feedback").style.opacity="0";playing=true;paused=false;pauseReason="";keys={};lastTime=0;lastShot=-1000;$("menu").hidden=true;$("endScreen").hidden=true;$("game").hidden=false;$("freeze").hidden=true;closeDictionary();$("modeLabel").textContent=mode.toUpperCase();$("pauseBtn").disabled=false;$("pauseBtn").textContent="Pause";resize();newRound();canvas.focus({preventScroll:true});startMusic();const token=++runToken;requestAnimationFrame(t=>frame(t,token))
+}
+function pause(reason="manual"){if(!playing)return;paused=true;pauseReason=reason;keys={};document.querySelectorAll(".dpad button").forEach(x=>x.classList.remove("active"));$("freeze").hidden=reason==="gloss";$("freezeTitle").textContent="PAUSED";$("freezeText").hidden=true;$("pauseBtn").textContent="Resume";if(reason!=="gloss")stopMusic()}
+function resume(){if(!playing)return;hideGloss(false);paused=false;pauseReason="";$("freeze").hidden=true;closeDictionary();$("pauseBtn").textContent="Pause";lastTime=0;canvas.focus({preventScroll:true});startMusic()}
+function closeDictionary(){$("gameDictionary").classList.remove("open");$("dictToggle").setAttribute("aria-expanded","false")}
+function openDictionary(){if(!playing)return;hideGloss(false);if($("gameDictionary").classList.contains("open")){closeDictionary();resume();return}$("gameDictionary").classList.add("open");$("dictToggle").setAttribute("aria-expanded","true");pause("study");sound("ui")}
+function move(dt){
+ let dx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),dy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);const len=Math.hypot(dx,dy);
+ if(len){dx/=len;dy/=len;player.angle=Math.atan2(dy,dx);const speed=185*(slowTime>0?.58:1),px=clamp(player.x+dx*dt*speed,21,world.w-21),py=clamp(player.y+dy*dt*speed,45,world.h-22);if(!obstacles.some(o=>Math.hypot(px-o.x,player.y-o.y)<o.r+12))player.x=px;if(!obstacles.some(o=>Math.hypot(player.x-o.x,py-o.y)<o.r+12))player.y=py}
+}
+function shoot(target=null){if(!playing||paused||roundDelay>0||performance.now()-lastShot<170)return;lastShot=performance.now();if(target)player.angle=Math.atan2(target.y-player.y,target.x-player.x);const a=player.angle,v=570;shots.push({x:player.x+Math.cos(a)*18,y:player.y+Math.sin(a)*18,vx:Math.cos(a)*v,vy:Math.sin(a)*v,target});sound("fire");burst(player.x+Math.cos(a)*24,player.y+Math.sin(a)*24,"#efffa2",5)}
+function fireHostile(e,offset=0,kind=e.power){
+ if(!enemies.includes(e))return;
+ const a=Math.atan2(player.y-e.y,player.x-e.x)+offset;
+ let speed=cfg[mode].bullet,damage=cfg[mode].damage,radius=4,color="#ff6a82";
+ if(kind==="heavy"){speed*=.79;damage+=4;radius=7;color="#fbd675"}
+ else if(kind==="ice"){speed*=.96;damage=Math.max(5,damage-3);color="#91dfff"}
+ else if(kind==="double"||kind==="burst"){damage=Math.max(5,damage-3);radius=3.4;color=kind==="burst"?"#ffb866":"#ff9b98"}
+ hostile.push({x:e.x,y:e.y,vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,owner:e.type,damage,radius,color,ice:kind==="ice"});
+ sound("enemy");burst(e.x,e.y,color,4)
+}
+function enemyAttack(){
+ if(!enemies.length||hostile.length>16)return;
+ if(mode==="easy"){fireHostile(enemies[Math.floor(random(0,enemies.length))]);return}
+ if(attackCursor>=attackOrder.length){attackOrder=shuffle(enemies);attackCursor=0}
+ const e=attackOrder[attackCursor++];if(!e)return;
+ if(e.power==="double"){fireHostile(e,-.17);fireHostile(e,.17)}
+ else if(e.power==="burst"){fireHostile(e);pendingAttacks.push({e,delay:.18},{e,delay:.36})}
+ else{fireHostile(e)}
+}
+function out(p){return p.x<0||p.x>world.w||p.y<0||p.y>world.h}
+function hitEnemy(e){
+ if(e.shield){e.shield=false;burst(e.x,e.y,"#8cefff",26);setFeedback("SHIELD BROKEN","#a4f2ff");sound("shield");return false}
+ burst(e.x,e.y,e.correct?"#e0ff9e":"#ffad70",24);
+ if(e.correct){const h=Math.min(100-health,cfg[mode].heal);health=Math.min(100,health+cfg[mode].heal);setFeedback("CORRECT!"+(h>0?"  +"+Math.round(h)+" HP":""),"#d5ff9a");sound("correct");if(h>0)sound("heal");enemies=[];shots=[];hostile=[];roundDelay=.7;updateHUD();return true}
+ else{errors++;setFeedback("TRY AGAIN","#ffc18b");sound("wrong");updateHUD()}
+}
+function update(dt){
+ elapsed+=dt;slowTime=Math.max(0,slowTime-dt);move(dt);if(keys[" "]||keys.space)shoot();if(feedbackTime>0){feedbackTime-=dt;if(feedbackTime<=0)$("feedback").style.opacity="0"}
+ if(roundDelay>0){roundDelay-=dt;if(roundDelay<=0){round++;newRound()}return}
+ attackTime+=dt;if(attackTime>=nextAttack){attackTime=0;nextAttack=cfg[mode].interval*(mode==="hard"&&world.w<480?1.08:1);enemyAttack()}
+ for(let i=pendingAttacks.length-1;i>=0;i--){const b=pendingAttacks[i];b.delay-=dt;if(b.delay<=0){fireHostile(b.e);pendingAttacks.splice(i,1)}}
+ for(const e of enemies){
+  const left=29,right=world.w-left,maxY=Math.max(54,world.h*(e.power==="chase"?.79:.70));
+  if(e.power==="warp"){e.warpWait-=dt;if(e.warpWait<=0){burst(e.x,e.y,POWERS.warp.color,20);const old={x:e.x,y:e.y};let best=null;for(let j=0;j<10;j++){const spot={x:random(left,right),y:random(55,Math.max(56,world.h*.60))};if(distance(spot,player)>110&&distance(spot,old)>80){best=spot;break}}if(best){e.x=best.x;e.y=best.y}burst(e.x,e.y,POWERS.warp.color,20);e.warpWait=random(4.3,5.8);sound("warp")}}
+  if(e.power==="chase"){const dx=player.x-e.x,dy=player.y-e.y,d=Math.hypot(dx,dy),targetY=Math.min(player.y-80,maxY-3);const a=Math.atan2(targetY-e.y,dx);const dir=d<85?-1:1;const v=e.speed,turn=Math.min(1,dt*2.2);e.vx+=(Math.cos(a)*v*dir-e.vx)*turn;e.vy+=(Math.sin(a)*v*dir-e.vy)*turn}
+  e.x+=e.vx*dt;e.y+=e.vy*dt;
+  if(e.x<left||e.x>right){e.x=clamp(e.x,left,right);e.vx*=-1}
+  if(e.y<52||e.y>maxY){e.y=clamp(e.y,52,maxY);e.vy*=-1}
+ }
+ // Gentle separation prevents overlapping answer labels.
+ for(let i=0;i<enemies.length;i++)for(let j=i+1;j<enemies.length;j++){const a=enemies[i],b=enemies[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);const limit=world.w<450?67:Math.min(138,Math.max(82,(a.text.length+b.text.length)*3.2+30));if(d<limit&&d>0.001){const push=(limit-d)*.6*dt; a.x-=dx/d*push*30;a.y-=dy/d*push*30;b.x+=dx/d*push*30;b.y+=dy/d*push*30}}
+ for(let i=shots.length-1;i>=0;i--){const p=shots[i];if(p.target&&enemies.includes(p.target)){let a=Math.atan2(p.target.y-p.y,p.target.x-p.x);p.vx=Math.cos(a)*570;p.vy=Math.sin(a)*570}p.x+=p.vx*dt;p.y+=p.vy*dt;
+ if(out(p)||(!p.target&&obstacles.some(o=>distance(o,p)<o.r))){shots.splice(i,1);continue}
+ const e=p.target&&enemies.includes(p.target)?(distance(p,p.target)<21?p.target:null):enemies.find(e=>distance(e,p)<23);if(e){shots.splice(i,1);if(hitEnemy(e))break}}
+ for(let i=hostile.length-1;i>=0;i--){const p=hostile[i];p.x+=p.vx*dt;p.y+=p.vy*dt;if(out(p)||obstacles.some(o=>distance(o,p)<o.r)){hostile.splice(i,1);continue}
+ if(distance(p,player)<15+(p.radius||4)){hostile.splice(i,1);health-=p.damage??cfg[mode].damage;if(p.ice){slowTime=Math.max(slowTime,1.05);setFeedback("SLOWED","#91dfff");}lastEnemy=p.owner;flash=.25;$("damageFlash").style.opacity="1";sound("damage");burst(player.x,player.y,"#ff816e",13);if(health<=0){finish(false);return}}}
+ if(flash>0){flash-=dt;if(flash<=0)$("damageFlash").style.opacity="0"}
+ for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<=0)particles.splice(i,1)}
+ updateHUD()
+}
+function frame(t,token){if(!playing||token!==runToken)return;const dt=lastTime?Math.min(.033,(t-lastTime)/1000):0;lastTime=t;if(!paused){update(dt);draw()}if(playing&&token===runToken)requestAnimationFrame(t=>frame(t,token))}
+function finish(won){hideGloss(false);playing=false;paused=false;keys={};stopMusic();sound(won?"win":"loss");$("game").hidden=true;$("endScreen").hidden=false;$("pauseBtn").disabled=true;$("endEmblem").textContent=won?"✦":"◇";$("endEmblem").style.color=won?"#c4ef70":"#f4b558";$("endLabel").textContent=won?"WELL DONE!":"GAME OVER";$("endTitle").textContent=won?"YOU WIN!":"TRY AGAIN";$("endMessage").textContent=won?"You finished all 12 missions!":"Try again. You can do it!";$("endMode").textContent=mode.toUpperCase();$("endTime").textContent=timeLabel(elapsed);$("endErrors").textContent=errors;$("endProgress").textContent=Math.min(round,questions.length)+"/"+questions.length;$("classroomNotice").hidden=!won;}
+document.querySelectorAll(".mode").forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll(".mode").forEach(el=>{const on=el===b;el.classList.toggle("active",on);el.setAttribute("aria-pressed",String(on))});initAudio();sound("ui")});
+$("startBtn").onclick=start;$("againBtn").onclick=start;$("menuBtn").onclick=()=>{$("endScreen").hidden=true;$("menu").hidden=false;startMusic()};$("dictToggle").onclick=openDictionary;$("resumeBtn").onclick=resume; $("quitBtn").onclick=()=>{hideGloss(false);playing=false;paused=false;keys={};runToken++;stopMusic();$("game").hidden=true;$("menu").hidden=false;$("pauseBtn").disabled=true;$("pauseBtn").textContent="Pause";startMusic()};$("pauseBtn").onclick=()=>paused?resume():pause();
+window.addEventListener("keydown",e=>{if(!playing)return;const k=e.key.toLowerCase();if(["w","a","s","d","arrowup","arrowdown","arrowleft","arrowright"," ","escape","p"].includes(k)){if(e.target instanceof HTMLButtonElement&&k===" ")return;e.preventDefault();if(k==="escape"||k==="p"){if(!e.repeat)paused?resume():pause();return}if(!paused){keys[k]=true;if(k===" ")shoot();document.querySelector('[data-key="'+({arrowup:"w",arrowdown:"s",arrowleft:"a",arrowright:"d"}[k]||k)+'"]')?.classList.add("active")}}});
+window.addEventListener("keyup",e=>{const k=e.key.toLowerCase();keys[k]=false;document.querySelector('[data-key="'+({arrowup:"w",arrowdown:"s",arrowleft:"a",arrowright:"d"}[k]||k)+'"]')?.classList.remove("active")});
+window.addEventListener("blur",()=>{if(playing&&!paused)pause()});
+document.querySelectorAll(".dpad button").forEach(b=>{const k=b.dataset.key;const clear=()=>{keys[k]=false;b.classList.remove("active")};b.onpointerdown=e=>{e.preventDefault();if(paused)return;b.setPointerCapture(e.pointerId);keys[k]=true;b.classList.add("active")};b.onpointerup=clear;b.onpointercancel=clear;b.onlostpointercapture=clear});
+$("fireBtn").onpointerdown=e=>{e.preventDefault();shoot();$("fireBtn").setPointerCapture(e.pointerId);keys.space=true};$("fireBtn").onpointerup=$("fireBtn").onpointercancel=$("fireBtn").onlostpointercapture=()=>keys.space=false;
+canvas.addEventListener("pointerdown",e=>{if(!playing||paused)return;e.preventDefault();const rect=canvas.getBoundingClientRect(),p={x:e.clientX-rect.left,y:e.clientY-rect.top};let best=null,min=Infinity;for(const x of [...enemies].reverse()){const r=x.labelRect;if(r&&p.x>=r.x-3&&p.x<=r.x+r.w+3&&p.y>=r.y-3&&p.y<=r.y+r.h+3){shoot(x);return}}for(const x of enemies){const d=Math.min(distance(x,p),Math.hypot(x.x-p.x,(x.y-30)-p.y));if(d<min){min=d;best=x}}if(best&&min<Math.min(70,world.w*.18)){shoot(best)}else{player.angle=Math.atan2(p.y-player.y,p.x-player.x);shoot()}});
+// Original procedural soundtrack, continuing the supplied project's Web Audio workflow.
+// Layered synth bass, pads, drums, and spatial arcade effects. No external audio asset.
+let ac=null,master=null,musicBus=null,fxBus=null,musicTimer=null,musicNodes=[],musicBeat=0,nextBeat=0,noise=null,musicEnabled=true;
+function initAudio(){if(ac){if(ac.state==="suspended")ac.resume().catch(()=>{});return}try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();musicBus=ac.createGain();fxBus=ac.createGain();musicBus.gain.value=.19;fxBus.gain.value=.37;master.gain.value=muted?0:.75;musicBus.connect(master);fxBus.connect(master);const comp=ac.createDynamicsCompressor();master.connect(comp);comp.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate*.8,ac.sampleRate);const data=noise.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;ac.resume().catch(()=>{})}catch(e){console.warn("Audio not available")}}
+function tone(f,d,v,type="sine",start=null,end=f,bus=fxBus,attack=.01){if(!ac||!bus)return;const t=start??ac.currentTime;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(Math.max(20,f),t);o.frequency.exponentialRampToValueAtTime(Math.max(20,end),t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+Math.min(attack,d*.5));g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(bus);o.start(t);o.stop(t+d+.02);if(bus===musicBus){musicNodes.push(o);o.onended=()=>musicNodes=musicNodes.filter(n=>n!==o)}}
+function hiss(d,v,f,type="bandpass",start=null,bus=fxBus){if(!ac||!noise||!bus)return;const t=start??ac.currentTime,b=ac.createBufferSource(),filter=ac.createBiquadFilter(),g=ac.createGain();b.buffer=noise;filter.type=type;filter.frequency.value=f;filter.Q.value=.7;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);b.connect(filter);filter.connect(g);g.connect(bus);b.start(t,0,Math.min(d,.79));b.stop(t+d+.01);if(bus===musicBus){musicNodes.push(b);b.onended=()=>musicNodes=musicNodes.filter(n=>n!==b)}}
+function sound(kind){if(muted||!ac)return;const t=ac.currentTime;switch(kind){
+case "fire":hiss(.12,.48,1600,"lowpass");tone(185,.11,.48,"triangle",t,48);tone(630,.07,.14,"sawtooth",t,120);break;
+case "warp":tone(260,.19,.12,"sine",t,920);tone(900,.2,.07,"sine",t+.06,220);break;
+case "shield":tone(720,.16,.17,"sine",t,220);hiss(.18,.15,4500,"highpass");break;
+case "enemy":tone(320,.14,.1,"triangle",t,95);break;
+case "correct":[392,523.25,659.25,783.99].forEach((n,i)=>tone(n,.28,.18,"triangle",t+i*.075,n));hiss(.13,.1,3000,"highpass");break;
+case "wrong":tone(205,.18,.17,"square",t,127);tone(154,.22,.13,"triangle",t+.09,86);break;
+case "damage":hiss(.16,.28,440,"lowpass");tone(95,.28,.35,"sine",t,43);break;
+case "heal":tone(523,.25,.09,"sine",t+.19,1046);break;
+case "round":tone(155,.27,.14,"triangle",t,311);tone(622,.15,.08,"sine",t+.15,622);break;
+case "ui":tone(625,.09,.12,"triangle",t,820);break;
+case "win":[261.63,329.63,392,523.25,659.25,783.99].forEach((n,i)=>tone(n,.65,.16,"triangle",t+i*.095,n));break;
+case "loss":[233,196,146.83,110].forEach((n,i)=>tone(n,.53,.14,"triangle",t+i*.13,n));break;
+}}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const progression=[[38,45,50,53],[34,41,46,50],[41,48,53,57],[36,43,48,52]];
+function scheduleBeat(t,i){
+ const b=i%16,ch=progression[Math.floor(i/16)%progression.length],bass=[0,0,2,0,0,1,0,2,0,0,2,0,1,0,2,1];
+ if(b%2===0||b===7||b===15){tone(hz(ch[bass[b]]-12),.18,.33,"triangle",t,hz(ch[bass[b]]-12),musicBus,.015);tone(hz(ch[bass[b]]),.13,.065,"sine",t,hz(ch[bass[b]]),musicBus)}
+ if(b%4===0)tone(103,.19,playing?.42:.24,"sine",t,42,musicBus,.006);
+ if(b===4||b===12){hiss(.13,playing?.2:.1,1800,"bandpass",t,musicBus);tone(174,.08,.11,"triangle",t,94,musicBus)}
+ if(b%2===1)hiss(.055,.065,6800,"highpass",t,musicBus);
+ if(b===0){ch.slice(1).forEach(n=>tone(hz(n+12),2.25,.055,"sine",t,hz(n+12),musicBus,.25))}
+ if([2,6,10,15].includes(b)){const n=ch[[2,3,1,2][[2,6,10,15].indexOf(b)]]+24;tone(hz(n),.35,.041,"triangle",t,hz(n),musicBus,.05)}
+}
+function startMusic(){if(!musicEnabled||muted||paused||(!playing&&$("menu").hidden))return;initAudio();if(!ac||musicTimer||ac.state!=="running")return;nextBeat=ac.currentTime+.05;musicBeat=0;const beat=playing?.16:.235;const tick=()=>{if(!ac||ac.state!=="running")return;if(nextBeat<ac.currentTime-.2)nextBeat=ac.currentTime+.05;while(nextBeat<ac.currentTime+.16){scheduleBeat(nextBeat,musicBeat++);nextBeat+=beat}};tick();musicTimer=setInterval(tick,60)}
+function stopMusic(){clearInterval(musicTimer);musicTimer=null;for(const o of musicNodes){try{o.stop()}catch{}}musicNodes=[]}
+$("audioToggle").onclick=()=>{muted=!muted;initAudio();if(master)master.gain.setTargetAtTime(muted?0:.75,ac.currentTime,.04);$("audioToggle").textContent=muted?"Sound: off":"Sound: on";$("audioToggle").setAttribute("aria-pressed",String(muted));if(muted)stopMusic();else startMusic()};
+const musicToggle=document.createElement("button");musicToggle.className="small-btn";musicToggle.textContent="Music: on";musicToggle.setAttribute("aria-pressed","false");musicToggle.onclick=()=>{musicEnabled=!musicEnabled;musicToggle.textContent=musicEnabled?"Music: on":"Music: off";musicToggle.setAttribute("aria-pressed",String(!musicEnabled));musicEnabled?startMusic():stopMusic()};$("audioToggle").after(musicToggle);
+
+// The menu track begins immediately when autoplay is allowed, or on the first tap/key.
+function unlockAudio(){initAudio();if(ac){if(ac.state==="running")startMusic();else ac.resume().then(startMusic).catch(()=>{})}}
+document.addEventListener("pointerdown",unlockAudio,{once:true,capture:true});
+document.addEventListener("click",unlockAudio,{once:true,capture:true});
+document.addEventListener("touchend",unlockAudio,{once:true,capture:true,passive:true});
+document.addEventListener("keydown",unlockAudio,{once:true,capture:true});
+window.addEventListener("load",()=>{initAudio();if(ac&&ac.state==="running")startMusic()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(playing&&!paused)pause();else stopMusic()}else if(!playing&&!$("menu").hidden){unlockAudio()}});
 
-    const stageEnvironments = [
-        { name: "SKY FORTRESS", bg: "radial-gradient(circle, #203a43 0%, #0f2027 100%)", obstacleEmoji: "☁️" },
-        { name: "ROCKY CANYON", bg: "radial-gradient(circle, #3a1c0d 0%, #1a0b04 100%)", obstacleEmoji: "🪨" },
-        { name: "CYBER MATRIX", bg: "radial-gradient(circle, #052e16 0%, #021208 100%)", obstacleEmoji: "⬛" },
-        { name: "ICE CAVERN", bg: "radial-gradient(circle, #1e3c72 0%, #2a5298 100%)", obstacleEmoji: "🧊" },
-        { name: "VOLCANIC ZONE", bg: "radial-gradient(circle, #4a0e17 0%, #1a0407 100%)", obstacleEmoji: "🌋" },
-        { name: "DESERT OUTPOST", bg: "radial-gradient(circle, #4b3621 0%, #1c130b 100%)", obstacleEmoji: "🌵" }
-    ];
-
-    // BANCO DE PREGUNTAS MODO FÁCIL
-    const questionsEasy = [
-        { sentence: "She __________ a good book every night.", options: ["reads", "is reading", "readed", "reading", "will reads"], correct: 0, tense: "Present Simple" },
-        { sentence: "Listen! The baby __________ right now.", options: ["cries", "is crying", "cried", "will cry", "cry"], correct: 1, tense: "Present Continuous" },
-        { sentence: "I __________ my homework yesterday.", options: ["finish", "finishes", "finished", "will finish", "finishing"], correct: 2, tense: "Past Simple" },
-        { sentence: "They __________ soccer tomorrow afternoon.", options: ["play", "played", "will play", "are play", "plays"], correct: 2, tense: "Future Simple" },
-        { sentence: "We __________ already eaten our meal.", options: ["have", "has", "are", "were", "had been"], correct: 0, tense: "Present Perfect" },
-        { sentence: "Tom __________ TV while his mom was cooking.", options: ["watches", "was watching", "will watch", "watch", "has watched"], correct: 1, tense: "Past Continuous" },
-        { sentence: "He __________ to school every single day.", options: ["walks", "is walking", "walked", "will walk", "walking"], correct: 0, tense: "Present Simple" },
-        { sentence: "Look! It __________ outside!", options: ["rains", "is raining", "rained", "will rain", "has rained"], correct: 1, tense: "Present Continuous" },
-        { sentence: "She __________ a new bike last week.", options: ["buys", "is buying", "bought", "will buy", "has bought"], correct: 2, tense: "Past Simple" },
-        { sentence: "I __________ you with your bags later.", options: ["help", "helped", "will help", "am help", "helps"], correct: 2, tense: "Future Simple" },
-        { sentence: "They __________ lived here for five years.", options: ["have", "has", "are", "were", "had"], correct: 0, tense: "Present Perfect" },
-        { sentence: "We __________ sleeping when the phone rang.", options: ["are", "was", "were", "will be", "have been"], correct: 2, tense: "Past Continuous" }
-    ];
-
-    // BANCO DE PREGUNTAS MODO DIFÍCIL
-    const questionsHard = [
-        { sentence: "Every morning, the commander __________ the squad.", options: ["inspects", "is inspecting", "has inspected", "inspected", "will inspect", "inspecting", "was inspecting"], correct: 0, tense: "Present Simple" },
-        { sentence: "Look! The disguised enemy __________ right now!", options: ["runs", "is running", "ran", "has run", "was running", "will run", "had run"], correct: 1, tense: "Present Continuous" },
-        { sentence: "We __________ this perimeter three times today.", options: ["secured", "have secured", "are securing", "had secured", "will secure", "secures", "were securing"], correct: 1, tense: "Present Perfect" },
-        { sentence: "He __________ on duty for two hours straight.", options: ["has been working", "is working", "was working", "worked", "will work", "works", "had worked"], correct: 0, tense: "Present Perfect Continuous" },
-        { sentence: "Yesterday, the sniper __________ the objective.", options: ["spots", "has spotted", "spotted", "was spotting", "is spotting", "will spot", "had spotted"], correct: 2, tense: "Past Simple" },
-        { sentence: "While I was moving, an enemy __________.", options: ["appeared", "was appearing", "has appeared", "had appeared", "appears", "will appear", "is appearing"], correct: 0, tense: "Past Continuous" },
-        { sentence: "By the time backup arrived, they __________ the base.", options: ["left", "have left", "had left", "were leaving", "leaves", "will leave", "are leaving"], correct: 2, tense: "Past Perfect" },
-        { sentence: "They __________ for hours before the conflict started.", options: ["had been waiting", "have been waiting", "were waiting", "waited", "will wait", "waits", "are waiting"], correct: 0, tense: "Past Perfect Continuous" },
-        { sentence: "HQ promises they __________ air support soon.", options: ["send", "will send", "are sending", "have sent", "sent", "sends", "were sending"], correct: 1, tense: "Future Simple (Will)" },
-        { sentence: "At 9 PM, our squad __________ the zone.", options: ["will cross", "will be crossing", "crosses", "has crossed", "crossed", "was crossing", "had crossed"], correct: 1, tense: "Future Continuous" },
-        { sentence: "By tomorrow, we __________ the operation.", options: ["will finish", "will have finished", "finishes", "has finished", "finished", "is finishing", "was finishing"], correct: 1, tense: "Future Perfect" },
-        { sentence: "By 2027, he __________ in service for 10 years.", options: ["will have been serving", "will be serving", "has served", "served", "serves", "had served", "is serving"], correct: 0, tense: "Future Perfect Continuous" }
-    ];
-
-    let selectedDifficulty = 'easy'; // Default
-    let activeQuestions = questionsEasy;
-    let enemySpeedMultiplier = 0.55;
-    let enemyAttackIntervalMs = 1200;
-
-    let currentQ = 0;
-    let errorCount = 0;
-    let timerSec = 0;
-    let playerHealth = 100;
-    let timerInterval = null;
-    let gameLoopInterval = null;
-    let enemyShootInterval = null;
-
-    let fieldWidth = 0;
-    let fieldHeight = 0;
-
-    let playerPos = { x: 0, y: 0 };
-    let lastDirection = { vx: 0, vy: -1 };
-    const playerSpeed = 4.5;
-    const keysPressed = {};
-
-    let enemies = [];
-    let obstacles = [];
-    let bullets = [];
-    let enemyBullets = [];
-    let audioCtx = null;
-    let musicTimer = null;
-    let musicStep = 0;
-
-
-    const enemyArt = [
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 38 10 18 19 9 33 12 40 24 37 40Z" fill="#4d9b54" stroke="#102b20" stroke-width="3"/><path d="m12 17-5-8 11 3M34 13l8-7-1 13" fill="#75c66a" stroke="#102b20" stroke-width="2"/><path d="M16 23h5m9 0h5" stroke="#fff" stroke-width="4"/><path d="m22 32 4 3 4-3" fill="none" stroke="#18251b" stroke-width="2"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M7 18 24 5 41 18 37 39H11Z" fill="#d83d50" stroke="#35121b" stroke-width="3"/><path d="M10 18 4 7l14 7m20 4 6-11-14 7" fill="#f2c34e" stroke="#35121b" stroke-width="2"/><circle cx="18" cy="24" r="3" fill="#fff"/><circle cx="30" cy="24" r="3" fill="#fff"/><path d="M17 33q7 8 14 0" fill="none" stroke="#fff" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M10 17 24 5 38 17 34 41H14Z" fill="#273b56" stroke="#101a2a" stroke-width="3"/><path d="M8 17h32l-7 8H15Z" fill="#38d5db" stroke="#101a2a" stroke-width="2"/><path d="M18 29h12" stroke="#fff" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M7 18 13 8l9 6 7-6 9 8 3 22H7Z" fill="#8c6749" stroke="#33251b" stroke-width="3"/><circle cx="18" cy="24" r="3" fill="#fff"/><circle cx="31" cy="24" r="3" fill="#fff"/><path d="M17 34q7 5 14 0" stroke="#24170f" stroke-width="3" fill="none"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 22 13 9 24 5 36 10 41 23 34 41H14Z" fill="#7bd9bf" stroke="#174c50" stroke-width="3"/><ellipse cx="18" cy="22" rx="5" ry="8" fill="#172c46"/><ellipse cx="31" cy="22" rx="5" ry="8" fill="#172c46"/><path d="M19 34h10" stroke="#174c50" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><rect x="7" y="8" width="34" height="32" rx="7" fill="#8796a5" stroke="#26323d" stroke-width="3"/><rect x="13" y="16" width="22" height="12" rx="3" fill="#142b3b"/><circle cx="19" cy="22" r="2" fill="#4df4ff"/><circle cx="29" cy="22" r="2" fill="#4df4ff"/><path d="M17 34h14" stroke="#26323d" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 15 17 5l7 8 8-8 8 12-4 24H12Z" fill="#b45a37" stroke="#4b2118" stroke-width="3"/><path d="m17 24 4 3m10-3-4 3" stroke="#fff" stroke-width="4"/><path d="m19 35 5-4 5 4" fill="none" stroke="#421a13" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M10 11 24 5 38 11 40 37 24 44 8 37Z" fill="#d6d4c9" stroke="#55565b" stroke-width="3"/><circle cx="18" cy="23" r="4" fill="#292d36"/><circle cx="30" cy="23" r="4" fill="#292d36"/><path d="M17 34h14" stroke="#292d36" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M6 16 15 7 24 12 34 6 43 17 38 40H10Z" fill="#7c53c7" stroke="#291c49" stroke-width="3"/><circle cx="17" cy="24" r="4" fill="#a8ff59"/><circle cx="31" cy="24" r="4" fill="#a8ff59"/><path d="M18 34h12" stroke="#291c49" stroke-width="3"/></svg>`,
-      `<svg class="enemy-art" viewBox="0 0 48 48"><path d="M8 15 18 5l6 8 8-8 9 12-5 23H12Z" fill="#4c9c75" stroke="#173b2b" stroke-width="3"/><path d="m15 23 6 3m12-3-6 3" stroke="#fff" stroke-width="3"/><path d="M19 35q5-4 10 0" fill="none" stroke="#173b2b" stroke-width="3"/></svg>`
-    ];
-    function obstacleArt(index) {
-      const shapes = [
-        `<svg viewBox="0 0 40 40"><path d="M2 25q0-8 9-9 2-11 13-8 8 1 9 10 8 2 5 10H5Z" fill="#d7e9ef" stroke="#66818e" stroke-width="2"/></svg>`,
-        `<svg viewBox="0 0 40 40"><path d="m3 34 7-21 8 5 7-13 12 29Z" fill="#9a6842" stroke="#4a2d1b" stroke-width="3"/></svg>`,
-        `<svg viewBox="0 0 40 40"><path d="M5 5h30v30H5z" fill="#123b32" stroke="#20ff9a" stroke-width="3"/><path d="M10 10h20M10 17h20M10 24h20" stroke="#20ff9a" stroke-width="2"/></svg>`,
-        `<svg viewBox="0 0 40 40"><path d="m20 2 15 9-4 23H9L5 11Z" fill="#9eeaff" stroke="#e7ffff" stroke-width="3"/><path d="m20 2-2 32" stroke="#fff" stroke-width="2"/></svg>`,
-        `<svg viewBox="0 0 40 40"><path d="M4 35 8 14 15 19 21 3 27 18 35 12 38 35Z" fill="#f05b2d" stroke="#7b1c16" stroke-width="3"/></svg>`,
-        `<svg viewBox="0 0 40 40"><path d="M20 3 24 15 35 10 30 23 37 31 23 29 17 38 14 26 3 24 13 17Z" fill="#5e9a4c" stroke="#263f27" stroke-width="3"/></svg>`
-      ];
-      return shapes[index % shapes.length];
-    }
-    function playMusicNote() {
-      if (!audioCtx || audioCtx.state !== 'running') return;
-      const notes = [110,164.81,220,164.81,130.81,196,261.63,196];
-      const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-      osc.type = 'triangle'; osc.frequency.value = notes[musicStep++ % notes.length];
-      gain.gain.setValueAtTime(0.0001,audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.035,audioCtx.currentTime+0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.32);
-      osc.connect(gain); gain.connect(audioCtx.destination);
-      osc.start(); osc.stop(audioCtx.currentTime+0.34);
-    }
-    function startMusic() { stopMusic(); musicStep=0; playMusicNote(); musicTimer=setInterval(playMusicNote,360); }
-    function stopMusic() { if(musicTimer) clearInterval(musicTimer); musicTimer=null; }
-
-    function setDifficulty(mode) {
-        selectedDifficulty = mode;
-        const btnEasy = document.getElementById('btn-mode-easy');
-        const btnHard = document.getElementById('btn-mode-hard');
-
-        if (mode === 'easy') {
-            btnEasy.className = 'mode-btn selected-easy';
-            btnHard.className = 'mode-btn';
-            activeQuestions = questionsEasy;
-            enemySpeedMultiplier = 0.55;
-            enemyAttackIntervalMs = 1200;
-        } else {
-            btnEasy.className = 'mode-btn';
-            btnHard.className = 'mode-btn selected-hard';
-            activeQuestions = questionsHard;
-            enemySpeedMultiplier = 1.0;
-            enemyAttackIntervalMs = 850;
-        }
-    }
-
-    function initAudio() {
-        if (!audioCtx) {
-            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        }
-        if (audioCtx.state === 'suspended') {
-            audioCtx.resume();
-        }
-    }
-
-    function playGunshotSound() {
-        initAudio();
-        if (!audioCtx) return;
-        try {
-            const bufferSize = audioCtx.sampleRate * 0.08;
-            const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-
-            const noise = audioCtx.createBufferSource();
-            noise.buffer = buffer;
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(1200, audioCtx.currentTime);
-            filter.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.08);
-
-            const gain = audioCtx.createGain();
-            gain.gain.setValueAtTime(0.8, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-
-            noise.connect(filter);
-            filter.connect(gain);
-            gain.connect(audioCtx.destination);
-            noise.start();
-        } catch (e) {}
-    }
-
-    function playHitSound() {
-        initAudio();
-        if (!audioCtx) return;
-        try {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(800, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1600, audioCtx.currentTime + 0.08);
-            gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.08);
-        } catch(e) {}
-    }
-
-    function playHealSound() {
-        initAudio();
-        if (!audioCtx) return;
-        try {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.25);
-            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.25);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.25);
-        } catch(e) {}
-    }
-
-    function playErrorSound() {
-        initAudio();
-        if (!audioCtx) return;
-        try {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(150, audioCtx.currentTime);
-            osc.frequency.linearRampToValueAtTime(70, audioCtx.currentTime + 0.2);
-            gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start();
-            osc.stop(audioCtx.currentTime + 0.2);
-        } catch(e) {}
-    }
-
-    function updateFieldDimensions() {
-        const field = document.getElementById('play-field');
-        fieldWidth = field.clientWidth;
-        fieldHeight = field.clientHeight;
-    }
-
-    function initGame() {
-        initAudio();
-        updateFieldDimensions();
-        currentQ = 0;
-        errorCount = 0;
-        playerHealth = 100;
-        lastDirection = { vx: 0, vy: -1 };
-        updateHealthUI();
-        activeQuestions = [...(selectedDifficulty === 'easy' ? questionsEasy : questionsHard)].sort(() => Math.random() - 0.5);
-        document.getElementById('errors').innerText = '0';
-        
-        document.getElementById('start-screen').style.display = 'none';
-        document.getElementById('death-screen').style.display = 'none';
-        document.getElementById('victory-screen').style.display = 'none';
-
-        playerPos = { x: fieldWidth / 2 - 13, y: fieldHeight - 35 };
-
-        bullets.forEach(b => b.element.remove());
-        bullets = [];
-        enemyBullets.forEach(eb => eb.element.remove());
-        enemyBullets = [];
-
-        startTimer();
-        startMusic();
-        loadQuestion();
-
-        clearInterval(gameLoopInterval);
-        gameLoopInterval = setInterval(gameLoop, 1000 / 60);
-
-        clearInterval(enemyShootInterval);
-        enemyShootInterval = setInterval(enemyAttack, enemyAttackIntervalMs);
-    }
-
-    function updateHealthUI() {
-        const fill = document.getElementById('health-bar-fill');
-        const txt = document.getElementById('health-val');
-        if (fill && txt) {
-            fill.style.width = `${Math.max(0, playerHealth)}%`;
-            txt.innerText = `${Math.max(0, Math.round(playerHealth))} HP`;
-            if (playerHealth < 30) {
-                fill.style.background = 'linear-gradient(90deg, #ff0000, #ff3333)';
-            } else {
-                fill.style.background = 'linear-gradient(90deg, #ff3333, #00ff66)';
-            }
-        }
-    }
-
-    function showHealEffect(amount) {
-        const pop = document.createElement('div');
-        pop.className = 'heal-popup';
-        pop.innerText = `+${amount} HP ❤️`;
-        pop.style.left = `${playerPos.x - 10}px`;
-        pop.style.top = `${playerPos.y - 15}px`;
-        document.getElementById('play-field').appendChild(pop);
-        setTimeout(() => pop.remove(), 800);
-    }
-
-    // Teclado
-    window.addEventListener('keydown', (e) => {
-        initAudio();
-        const key = e.key.toLowerCase();
-        keysPressed[key] = true;
-        updateKeyUI(key, true);
-
-        if (e.code === 'Space') {
-            shootBullet();
-        }
-    });
-
-    window.addEventListener('keyup', (e) => {
-        const key = e.key.toLowerCase();
-        keysPressed[key] = false;
-        updateKeyUI(key, false);
-    });
-
-    function setupTouchControls() {
-        const bindKey = (id, keyName) => {
-            const el = document.getElementById(id);
-            if (!el) return;
-            const press = (e) => {
-                if(e) e.preventDefault();
-                initAudio();
-                keysPressed[keyName] = true;
-                updateKeyUI(keyName, true);
-            };
-            const release = (e) => {
-                if(e) e.preventDefault();
-                keysPressed[keyName] = false;
-                updateKeyUI(keyName, false);
-            };
-
-            el.addEventListener('mousedown', press);
-            el.addEventListener('mouseup', release);
-            el.addEventListener('mouseleave', release);
-            el.addEventListener('touchstart', press);
-            el.addEventListener('touchend', release);
-        };
-
-        bindKey('key-w', 'w');
-        bindKey('key-a', 'a');
-        bindKey('key-s', 's');
-        bindKey('key-d', 'd');
-
-        const shootBtn = document.getElementById('shoot-btn');
-        if (shootBtn) {
-            const handleShoot = (e) => {
-                if (e) e.preventDefault();
-                shootBullet();
-            };
-            shootBtn.addEventListener('mousedown', handleShoot);
-            shootBtn.addEventListener('touchstart', handleShoot);
-        }
-
-        document.getElementById('btn-mode-easy').addEventListener('click', () => setDifficulty('easy'));
-        document.getElementById('btn-mode-hard').addEventListener('click', () => setDifficulty('hard'));
-
-        document.getElementById('start-game-btn').addEventListener('click', initGame);
-        document.getElementById('restart-death-btn').addEventListener('click', initGame);
-        document.getElementById('restart-victory-btn').addEventListener('click', () => {
-            document.getElementById('victory-screen').style.display = 'none';
-            document.getElementById('start-screen').style.display = 'flex';
-        });
-    }
-
-    function updateKeyUI(key, isPressed) {
-        let elId = '';
-        if (key === 'w' || key === 'arrowup') elId = 'key-w';
-        if (key === 'a' || key === 'arrowleft') elId = 'key-a';
-        if (key === 's' || key === 'arrowdown') elId = 'key-s';
-        if (key === 'd' || key === 'arrowright') elId = 'key-d';
-
-        if (elId) {
-            const btn = document.getElementById(elId);
-            if (btn) {
-                if (isPressed) btn.classList.add('active');
-                else btn.classList.remove('active');
-            }
-        }
-    }
-
-    function updatePlayerPosition() {
-        const playerWidth = 26;
-        const playerHeight = 26;
-
-        let moveX = 0;
-        let moveY = 0;
-
-        if (keysPressed['w'] || keysPressed['arrowup']) moveY -= 1;
-        if (keysPressed['s'] || keysPressed['arrowdown']) moveY += 1;
-        if (keysPressed['a'] || keysPressed['arrowleft']) moveX -= 1;
-        if (keysPressed['d'] || keysPressed['arrowright']) moveX += 1;
-
-        if (moveX !== 0 || moveY !== 0) {
-            const len = Math.hypot(moveX, moveY);
-            lastDirection = { vx: moveX / len, vy: moveY / len };
-        }
-
-        let nextX = playerPos.x + moveX * playerSpeed;
-        let nextY = playerPos.y + moveY * playerSpeed;
-
-        nextX = Math.max(4, Math.min(fieldWidth - playerWidth - 4, nextX));
-        nextY = Math.max(4, Math.min(fieldHeight - playerHeight - 4, nextY));
-
-        let collidesObs = false;
-        for (let obs of obstacles) {
-            if (nextX + playerWidth > obs.x && nextX < obs.x + obs.width &&
-                nextY + playerHeight > obs.y && nextY < obs.y + obs.height) {
-                collidesObs = true;
-                break;
-            }
-        }
-
-        if (!collidesObs) {
-            playerPos.x = nextX;
-            playerPos.y = nextY;
-        }
-
-        const playerEl = document.getElementById('player');
-        playerEl.style.left = `${playerPos.x}px`;
-        playerEl.style.top = `${playerPos.y}px`;
-
-        const aimEl = document.getElementById('aim-arrow');
-        const arrowDist = 16;
-        aimEl.style.left = `${playerPos.x + 10 + lastDirection.vx * arrowDist}px`;
-        aimEl.style.top = `${playerPos.y + 10 + lastDirection.vy * arrowDist}px`;
-    }
-
-    function startTimer() {
-        clearInterval(timerInterval);
-        timerSec = 0;
-        timerInterval = setInterval(() => {
-            timerSec++;
-            const m = Math.floor(timerSec / 60).toString().padStart(2, '0');
-            const s = (timerSec % 60).toString().padStart(2, '0');
-            document.getElementById('timer').innerText = `${m}:${s}`;
-        }, 1000);
-    }
-
-    function loadQuestion() {
-        if (currentQ >= activeQuestions.length) {
-            finishGame(true);
-            return;
-        }
-
-        const q = activeQuestions[currentQ];
-        document.getElementById('sentence').innerText = q.sentence;
-        document.getElementById('tense-info').innerText = `TARGET TENSE: ${q.tense}`;
-        document.getElementById('progress').innerText = `${currentQ + 1}/${activeQuestions.length}`;
-
-        const stageEnv = stageEnvironments[currentQ % stageEnvironments.length];
-        const playField = document.getElementById('play-field');
-        playField.style.background = stageEnv.bg;
-        document.getElementById('stage-banner').innerText = `STAGE: ${stageEnv.name}`;
-
-        document.querySelectorAll('.enemy-target').forEach(el => el.remove());
-        document.querySelectorAll('.obstacle').forEach(el => el.remove());
-        enemies = [];
-        obstacles = [];
-
-        const numObstacles = 3;
-        for (let i = 0; i < numObstacles; i++) {
-            const obsEl = document.createElement('div');
-            obsEl.className = 'obstacle';
-            obsEl.innerHTML = obstacleArt(currentQ % stageEnvironments.length);
-
-            const obsWidth = 26;
-            const obsHeight = 26;
-
-            const obsObj = {
-                element: obsEl,
-                x: 20 + Math.random() * (fieldWidth - 70),
-                y: 50 + Math.random() * (fieldHeight - 120),
-                width: obsWidth,
-                height: obsHeight
-            };
-
-            obsEl.style.left = `${obsObj.x}px`;
-            obsEl.style.top = `${obsObj.y}px`;
-            playField.appendChild(obsEl);
-            obstacles.push(obsObj);
-        }
-
-        q.options.forEach((optText, index) => {
-            const eInfo = enemyData[index % enemyData.length];
-            const enemyEl = document.createElement('div');
-            enemyEl.className = 'enemy-target';
-
-            enemyEl.innerHTML = `
-                <div class="answer-badge">${optText}</div>
-                <div class="emoji-avatar">${enemyArt[index % enemyArt.length]}</div>
-            `;
-
-            const speedX = (Math.random() > 0.5 ? 1 : -1) * (1.1 + Math.random() * 1.3) * enemySpeedMultiplier;
-            const speedY = (Math.random() > 0.5 ? 1 : -1) * (0.9 + Math.random() * 1.1) * enemySpeedMultiplier;
-
-            const enemyObj = {
-                element: enemyEl,
-                x: 10 + Math.random() * (fieldWidth - 75),
-                y: 10 + Math.random() * (fieldHeight * 0.40),
-                width: 76,
-                height: 58,
-                speedX: speedX,
-                speedY: speedY,
-                index: index,
-                info: eInfo
-            };
-
-            enemyEl.style.left = `${enemyObj.x}px`;
-            enemyEl.style.top = `${enemyObj.y}px`;
-
-            playField.appendChild(enemyEl);
-            enemies.push(enemyObj);
-        });
-    }
-
-    function updateEnemiesPosition() {
-        const minX = 4;
-        const maxX = fieldWidth - 65;
-        const minY = 4;
-        const maxY = fieldHeight - 75;
-
-        enemies.forEach(enemy => {
-            enemy.x += enemy.speedX;
-            enemy.y += enemy.speedY;
-
-            if (enemy.x <= minX) { enemy.x = minX; enemy.speedX *= -1; }
-            else if (enemy.x >= maxX) { enemy.x = maxX; enemy.speedX *= -1; }
-
-            if (enemy.y <= minY) { enemy.y = minY; enemy.speedY *= -1; }
-            else if (enemy.y >= maxY) { enemy.y = maxY; enemy.speedY *= -1; }
-
-            enemy.element.style.left = `${enemy.x}px`;
-            enemy.element.style.top = `${enemy.y}px`;
-        });
-    }
-
-    function enemyAttack() {
-        if (enemies.length === 0) return;
-        const randomEnemy = enemies[Math.floor(Math.random() * enemies.length)];
-
-        const ebEl = document.createElement('div');
-        ebEl.className = 'enemy-bullet';
-
-        const originX = randomEnemy.x + 30;
-        const originY = randomEnemy.y + 22;
-
-        const targetX = playerPos.x + 13;
-        const targetY = playerPos.y + 13;
-
-        const deltaX = targetX - originX;
-        const deltaY = targetY - originY;
-        const distance = Math.hypot(deltaX, deltaY);
-
-        const bulletSpeed = selectedDifficulty === 'easy' ? 2.5 : 3.5;
-        const vx = (deltaX / distance) * bulletSpeed;
-        const vy = (deltaY / distance) * bulletSpeed;
-
-        const ebObj = {
-            element: ebEl,
-            x: originX,
-            y: originY,
-            vx: vx,
-            vy: vy,
-            owner: randomEnemy.info
-        };
-
-        ebEl.style.left = `${ebObj.x}px`;
-        ebEl.style.top = `${ebObj.y}px`;
-
-        document.getElementById('play-field').appendChild(ebEl);
-        enemyBullets.push(ebObj);
-    }
-
-    function updateEnemyBullets() {
-        const playerRadius = 13;
-        const pCenterX = playerPos.x + playerRadius;
-        const pCenterY = playerPos.y + playerRadius;
-
-        for (let i = enemyBullets.length - 1; i >= 0; i--) {
-            const eb = enemyBullets[i];
-            eb.x += eb.vx;
-            eb.y += eb.vy;
-
-            eb.element.style.left = `${eb.x}px`;
-            eb.element.style.top = `${eb.y}px`;
-
-            let hitObstacle = false;
-            for (let obs of obstacles) {
-                if (eb.x >= obs.x && eb.x <= obs.x + obs.width && eb.y >= obs.y && eb.y <= obs.y + obs.height) {
-                    hitObstacle = true;
-                    break;
-                }
-            }
-
-            if (hitObstacle) {
-                eb.element.remove();
-                enemyBullets.splice(i, 1);
-                continue;
-            }
-
-            const dist = Math.hypot(eb.x - pCenterX, eb.y - pCenterY);
-            if (dist < playerRadius + 3) {
-                playerHealth -= 15;
-                updateHealthUI();
-                playErrorSound();
-
-                const killerInfo = eb.owner;
-
-                eb.element.remove();
-                enemyBullets.splice(i, 1);
-
-                if (playerHealth <= 0) {
-                    finishGame(false, killerInfo);
-                }
-                continue;
-            }
-
-            if (eb.x < -20 || eb.x > fieldWidth + 20 || eb.y < -20 || eb.y > fieldHeight + 20) {
-                eb.element.remove();
-                enemyBullets.splice(i, 1);
-            }
-        }
-    }
-
-    function shootBullet() {
-        playGunshotSound();
-        const btn = document.getElementById('shoot-btn');
-        if (btn) {
-            btn.classList.add('active');
-            setTimeout(() => btn.classList.remove('active'), 100);
-        }
-
-        const bulletEl = document.createElement('div');
-        bulletEl.className = 'bullet';
-        
-        const bulletSpeed = 8.5;
-        const bulletObj = {
-            element: bulletEl,
-            x: playerPos.x + 10,
-            y: playerPos.y + 10,
-            vx: lastDirection.vx * bulletSpeed,
-            vy: lastDirection.vy * bulletSpeed
-        };
-
-        bulletEl.style.left = `${bulletObj.x}px`;
-        bulletEl.style.top = `${bulletObj.y}px`;
-
-        document.getElementById('play-field').appendChild(bulletEl);
-        bullets.push(bulletObj);
-    }
-
-    function updateBullets() {
-        for (let i = bullets.length - 1; i >= 0; i--) {
-            const b = bullets[i];
-            b.x += b.vx;
-            b.y += b.vy;
-
-            b.element.style.left = `${b.x}px`;
-            b.element.style.top = `${b.y}px`;
-
-            let hitObstacle = false;
-            for (let obs of obstacles) {
-                if (b.x >= obs.x && b.x <= obs.x + obs.width && b.y >= obs.y && b.y <= obs.y + obs.height) {
-                    hitObstacle = true;
-                    break;
-                }
-            }
-
-            if (hitObstacle) {
-                b.element.remove();
-                bullets.splice(i, 1);
-                continue;
-            }
-
-            let hit = false;
-            for (let j = 0; j < enemies.length; j++) {
-                const e = enemies[j];
-                if (b.x >= e.x && b.x <= e.x + e.width && b.y >= e.y && b.y <= e.y + e.height) {
-                    hit = true;
-                    checkHit(e.index);
-                    break;
-                }
-            }
-
-            if (hit || b.x < -10 || b.x > fieldWidth + 10 || b.y < -10 || b.y > fieldHeight + 10) {
-                b.element.remove();
-                bullets.splice(i, 1);
-            }
-        }
-    }
-
-    function checkHit(selectedIndex) {
-        const q = activeQuestions[currentQ];
-        if (selectedIndex === q.correct) {
-            playHitSound();
-
-            // RECARGA DE VIDA EN MODO DIFÍCIL
-            if (selectedDifficulty === 'hard') {
-                const healAmount = 35;
-                playerHealth = Math.min(100, playerHealth + healAmount);
-                updateHealthUI();
-                playHealSound();
-                showHealEffect(healAmount);
-            }
-
-            currentQ++;
-            bullets.forEach(b => b.element.remove());
-            bullets = [];
-            loadQuestion();
-        } else {
-            playErrorSound();
-            errorCount++;
-            document.getElementById('errors').innerText = errorCount;
-        }
-    }
-
-    function gameLoop() {
-        updatePlayerPosition();
-        updateEnemiesPosition();
-        updateBullets();
-        updateEnemyBullets();
-    }
-
-    function finishGame(isVictory, killerInfo = null) {
-        clearInterval(timerInterval);
-        clearInterval(gameLoopInterval);
-        clearInterval(enemyShootInterval);
-        stopMusic();
-
-        if (isVictory) {
-            const badgeEl = document.getElementById('final-mode-badge');
-            if (selectedDifficulty === 'easy') {
-                badgeEl.innerText = '🎮 MODE COMPLETED: 🌱 EASY';
-                badgeEl.style.borderColor = '#00ff66';
-                badgeEl.style.color = '#00ff66';
-                badgeEl.style.background = 'rgba(0, 255, 102, 0.15)';
-            } else {
-                badgeEl.innerText = '🎮 MODE COMPLETED: 🔥 HARD';
-                badgeEl.style.borderColor = '#ff3333';
-                badgeEl.style.color = '#ff3333';
-                badgeEl.style.background = 'rgba(255, 51, 51, 0.15)';
-            }
-
-            document.getElementById('final-time').innerText = document.getElementById('timer').innerText;
-            document.getElementById('final-errors').innerText = errorCount;
-            document.getElementById('victory-screen').style.display = 'flex';
-        } else {
-            const kName = killerInfo ? killerInfo.name : "Enemy Operative";
-            const kEmoji = killerInfo ? enemyArt[enemyData.indexOf(killerInfo) % enemyArt.length] : enemyArt[7];
-            const kTaunts = killerInfo ? killerInfo.taunts : ["Better luck next time!"];
-            const randomTaunt = kTaunts[Math.floor(Math.random() * kTaunts.length)];
-
-            document.getElementById('killed-by-text').innerHTML = `You were killed by <strong>${kName}</strong>!`;
-            document.getElementById('killer-emoji').innerHTML = kEmoji;
-            document.getElementById('killer-taunt').innerText = `"${randomTaunt}"`;
-
-            document.getElementById('death-screen').style.display = 'flex';
-        }
-    }
-
-    window.onload = () => {
-        window.addEventListener('resize', updateFieldDimensions);
-        setupTouchControls();
-    };
 </script>
-</body>
-</html>
+</body></html>
